@@ -862,20 +862,25 @@
     stroke: var(--ink-2);
     stroke-width: 1.35;
     stroke-linejoin: round;
-    stroke-linecap: round;
+    stroke-linecap: butt;
   }
   .uml-edge.dashed {
-    stroke-dasharray: 5, 4;
+    stroke-dasharray: 4.5, 3.5;
   }
   .uml-edge.accent-edge {
     stroke: var(--accent);
-    stroke-width: 1.55;
+    stroke-width: 1.45;
+  }
+  .uml-label-bg {
+    fill: var(--panel-2);
+    opacity: 0.94;
   }
   .uml-label {
     fill: var(--accent);
     font-family: var(--font-sans);
     font-size: 9.5px;
     font-weight: 700;
+    text-anchor: middle;
   }
   .uml-subcaption {
     fill: var(--ink-3);
@@ -1334,10 +1339,10 @@
         <button class="btn" data-pcat="行为型">行为型(5)</button>
       </div>
       <div class="uml-legend">
-        <span class="uml-legend-item"><svg width="34" height="12" viewBox="0 0 34 12"><line x1="2" y1="6" x2="22" y2="6" stroke="currentColor" stroke-width="1.4"/><polygon points="22,2 32,6 22,10" fill="var(--bg)" stroke="currentColor" stroke-width="1.3"/></svg>继承</span>
-        <span class="uml-legend-item"><svg width="34" height="12" viewBox="0 0 34 12"><line x1="2" y1="6" x2="22" y2="6" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4,3"/><polygon points="22,2 32,6 22,10" fill="var(--bg)" stroke="currentColor" stroke-width="1.3"/></svg>实现</span>
-        <span class="uml-legend-item"><svg width="36" height="12" viewBox="0 0 36 12"><polygon points="2,6 8,2 14,6 8,10" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.3"/><line x1="14" y1="6" x2="32" y2="6" stroke="var(--accent)" stroke-width="1.4"/><polyline points="27,3 33,6 27,9" fill="none" stroke="var(--accent)" stroke-width="1.3"/></svg>聚合</span>
-        <span class="uml-legend-item"><svg width="34" height="12" viewBox="0 0 34 12"><line x1="2" y1="6" x2="30" y2="6" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4,3"/><polyline points="25,3 31,6 25,9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>依赖</span>
+        <span class="uml-legend-item"><svg width="34" height="12" viewBox="0 0 34 12"><line x1="2" y1="6" x2="22" y2="6" stroke="currentColor" stroke-width="1.35"/><polygon points="22,2 32,6 22,10" fill="var(--panel-2)" stroke="currentColor" stroke-width="1.3"/></svg>继承</span>
+        <span class="uml-legend-item"><svg width="34" height="12" viewBox="0 0 34 12"><line x1="2" y1="6" x2="22" y2="6" stroke="currentColor" stroke-width="1.35" stroke-dasharray="4,3"/><polygon points="22,2 32,6 22,10" fill="var(--panel-2)" stroke="currentColor" stroke-width="1.3"/></svg>实现</span>
+        <span class="uml-legend-item"><svg width="38" height="12" viewBox="0 0 38 12"><line x1="13" y1="6" x2="34" y2="6" stroke="var(--accent)" stroke-width="1.4"/><polygon points="1.5,6 7.5,2.2 13.5,6 7.5,9.8" fill="var(--panel-2)" stroke="var(--accent)" stroke-width="1.3"/><polyline points="28,2.5 34.5,6 28,9.5" fill="none" stroke="var(--accent)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>聚合</span>
+        <span class="uml-legend-item"><svg width="34" height="12" viewBox="0 0 34 12"><line x1="2" y1="6" x2="30" y2="6" stroke="currentColor" stroke-width="1.35" stroke-dasharray="4,3"/><polyline points="24,2.5 30.5,6 24,9.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>依赖</span>
       </div>
     </div>
     <div class="pattern-grid" id="patternGrid"></div>
@@ -2590,7 +2595,10 @@
   // ==========================================================
   function renderUmlSvg(patId) {
     var uid = patId.replace(/[^a-z0-9]/gi, "");
-    function box(x, y, w, cfg) {
+    var boxesSvg = [];
+    var edgesSvg = [];
+
+    function addBox(x, y, w, cfg) {
       var stereo = cfg.stereo || "";
       var name = cfg.name || "";
       var attrs = cfg.attrs || [];
@@ -2619,11 +2627,28 @@
         out.push('<text class="uml-member" x="' + (x + 7) + '" y="' + (y2 + 13 + i * 14) + '">' + escHtml(m) + '</text>');
       });
       out.push('</g>');
-      return { svg: out.join(""), h: h };
+      boxesSvg.push(out.join(""));
+      return {
+        x: x, y: y, w: w, h: h,
+        left: x, right: x + w, top: y, bottom: y + h,
+        cx: Math.round(x + w / 2), cy: Math.round(y + h / 2)
+      };
     }
 
-    function edge(pts, kind, label) {
-      // kind: ext | impl | agg | dep | assoc
+    function addLabel(label) {
+      if (!label) return "";
+      var txt = String(label.t || "");
+      var estW = Math.max(24, txt.length * 9 + 10);
+      var h = 14;
+      return (
+        '<rect class="uml-label-bg" x="' + (label.x - estW / 2) + '" y="' + (label.y - 10.5) + '" width="' + estW + '" height="' + h + '" rx="3"/>' +
+        '<text class="uml-label" x="' + label.x + '" y="' + label.y + '">' + escHtml(txt) + '</text>'
+      );
+    }
+
+    function addEdge(ptsArr, kind, label) {
+      // ptsArr: [[x,y], ...]
+      var pts = ptsArr.map(function (p) { return p[0] + "," + p[1]; }).join(" ");
       var cls = "uml-edge";
       var ms = "", me = "";
       if (kind === "ext") { me = ' marker-end="url(#tri-' + uid + ')"'; }
@@ -2631,180 +2656,203 @@
       else if (kind === "agg") { cls += " accent-edge"; ms = ' marker-start="url(#dia-' + uid + ')"'; me = ' marker-end="url(#arr-a-' + uid + ')"'; }
       else if (kind === "dep") { cls += " dashed"; me = ' marker-end="url(#arr-' + uid + ')"'; }
       else if (kind === "assoc") { me = ' marker-end="url(#arr-' + uid + ')"'; }
-      var s = '<polyline class="' + cls + '" points="' + pts + '"' + ms + me + '/>';
-      if (label) {
-        s += '<text class="uml-label" x="' + label.x + '" y="' + label.y + '">' + escHtml(label.t) + '</text>';
+      else if (kind === "plain") { /* connector stem without arrow */ }
+      else if (kind === "plain-dashed") { cls += " dashed"; }
+      edgesSvg.push('<polyline class="' + cls + '" points="' + pts + '"' + ms + me + '/>' + addLabel(label));
+    }
+
+    // 统一总线式继承/实现（子类先汇合到一条干净的水平总线，再由一根居中的空心三角箭头直指父类正中）
+    function addTree(parent, children, kind, dir) {
+      var stemKind = (kind === "impl") ? "plain-dashed" : "plain";
+      var isDown = dir === "down";
+      if (children.length === 1 && Math.abs(children[0].cx - parent.cx) <= 2) {
+        var c0 = children[0];
+        if (isDown) {
+          addEdge([[parent.cx, c0.bottom], [parent.cx, parent.top]], kind);
+        } else {
+          addEdge([[parent.cx, c0.top], [parent.cx, parent.bottom]], kind);
+        }
+        return;
       }
-      return s;
+      var xs = children.map(function (c) { return c.cx; }).concat([parent.cx]);
+      var minX = Math.min.apply(null, xs);
+      var maxX = Math.max.apply(null, xs);
+      var busY;
+      if (isDown) {
+        var maxChildBottom = Math.max.apply(null, children.map(function (c) { return c.bottom; }));
+        busY = Math.min(parent.top - 16, Math.round((maxChildBottom + parent.top) / 2));
+        children.forEach(function (c) {
+          addEdge([[c.cx, c.bottom], [c.cx, busY]], stemKind);
+        });
+        addEdge([[minX, busY], [maxX, busY]], stemKind);
+        addEdge([[parent.cx, busY], [parent.cx, parent.top]], kind);
+      } else {
+        var minChildTop = Math.min.apply(null, children.map(function (c) { return c.top; }));
+        busY = Math.max(parent.bottom + 18, Math.round((parent.bottom + minChildTop) / 2) + 2);
+        children.forEach(function (c) {
+          addEdge([[c.cx, c.top], [c.cx, busY]], stemKind);
+        });
+        addEdge([[minX, busY], [maxX, busY]], stemKind);
+        addEdge([[parent.cx, busY], [parent.cx, parent.bottom]], kind);
+      }
     }
 
     var H = 220;
-    var body = [];
 
     if (patId === "p-prototype") {
-      H = 196;
-      body.push(box(24, 16, 206, { stereo: "<<interface>>", name: "Prototype", methods: ["+ clone() : Prototype"] }).svg);
-      body.push(box(310, 22, 184, { name: "Client", methods: ["+ main() : void"] }).svg);
-      body.push(box(24, 118, 206, { name: "ConcretePrototype", methods: ["+ clone() : Object"] }).svg);
-      body.push(edge("310,50 232,50", "dep", { x: 256, y: 44, t: "依赖" }));
-      body.push(edge("127,118 127,84", "impl", { x: 134, y: 105, t: "实现" }));
+      H = 198;
+      var proto = addBox(22, 16, 206, { stereo: "<<interface>>", name: "Prototype", methods: ["+ clone() : Prototype"] });
+      var client = addBox(314, 22, 184, { name: "Client", methods: ["+ main() : void"] });
+      var cproto = addBox(22, 122, 206, { name: "ConcretePrototype", methods: ["+ clone() : Object"] });
+      addEdge([[client.left, proto.cy], [proto.right, proto.cy]], "dep", { x: Math.round((proto.right + client.left) / 2), y: proto.cy - 9, t: "依赖" });
+      addEdge([[cproto.cx, cproto.top], [proto.cx, proto.bottom]], "impl", { x: proto.cx + 22, y: Math.round((proto.bottom + cproto.top) / 2) + 4, t: "实现" });
     } else if (patId === "p-absfactory") {
-      H = 310;
-      body.push(box(36, 10, 168, { stereo: "<<abstract>>", name: "ProductA", methods: ["+ show() : void"] }).svg);
-      body.push(box(316, 10, 168, { stereo: "<<abstract>>", name: "ProductB", methods: ["+ show() : void"] }).svg);
-      body.push(box(12, 96, 102, { name: "ProductA1", methods: ["+ show()"] }).svg);
-      body.push(box(124, 96, 102, { name: "ProductA2", methods: ["+ show()"] }).svg);
-      body.push(box(294, 96, 102, { name: "ProductB1", methods: ["+ show()"] }).svg);
-      body.push(box(406, 96, 102, { name: "ProductB2", methods: ["+ show()"] }).svg);
-      body.push(box(62, 178, 152, { name: "Factory1 (A族)", methods: ["+ createA/B()"] }).svg);
-      body.push(box(306, 178, 152, { name: "Factory2 (B族)", methods: ["+ createA/B()"] }).svg);
-      body.push(box(156, 240, 208, { stereo: "<<interface>>", name: "AbstractFactory", methods: ["+ createA() / createB()"] }).svg);
-      body.push(edge("63,96 63,84 100,84 100,76", "ext"));
-      body.push(edge("175,96 175,84 140,84 140,76", "ext"));
-      body.push(edge("345,96 345,84 380,84 380,76", "ext"));
-      body.push(edge("457,96 457,84 420,84 420,76", "ext"));
-      body.push(edge("108,178 108,162 63,162 63,152", "dep"));
-      body.push(edge("154,178 154,166 345,166 345,152", "dep"));
-      body.push(edge("352,178 352,158 175,158 175,152", "dep"));
-      body.push(edge("414,178 414,162 457,162 457,152", "dep"));
-      body.push(edge("138,234 138,272 154,272", "impl"));
-      body.push(edge("382,234 382,272 366,272", "impl"));
+      H = 344;
+      var pa = addBox(34, 10, 174, { stereo: "<<abstract>>", name: "ProductA", methods: ["+ show() : void"] });
+      var pb = addBox(312, 10, 174, { stereo: "<<abstract>>", name: "ProductB", methods: ["+ show() : void"] });
+      var pa1 = addBox(14, 102, 100, { name: "ProductA1", methods: ["+ show()"] });
+      var pa2 = addBox(126, 102, 100, { name: "ProductA2", methods: ["+ show()"] });
+      var pb1 = addBox(294, 102, 100, { name: "ProductB1", methods: ["+ show()"] });
+      var pb2 = addBox(406, 102, 100, { name: "ProductB2", methods: ["+ show()"] });
+      var f1 = addBox(56, 198, 152, { name: "Factory1 (1族)", methods: ["+ createA/B()"] });
+      var f2 = addBox(312, 198, 152, { name: "Factory2 (2族)", methods: ["+ createA/B()"] });
+      var af = addBox(152, 272, 216, { stereo: "<<interface>>", name: "AbstractFactory", methods: ["+ createA() / createB()"] });
+      addTree(pa, [pa1, pa2], "ext");
+      addTree(pb, [pb1, pb2], "ext");
+      // 两条错开且互不粘连的横向通道：Factory1 -> A1 & B1（通道 y=174），Factory2 -> A2 & B2（通道 y=186）
+      addEdge([[f1.cx - 26, f1.top], [f1.cx - 26, 174], [pa1.cx, 174], [pa1.cx, pa1.bottom]], "dep");
+      addEdge([[f1.cx + 26, f1.top], [f1.cx + 26, 174], [pb1.cx, 174], [pb1.cx, pb1.bottom]], "dep");
+      addEdge([[f2.cx - 26, f2.top], [f2.cx - 26, 186], [pa2.cx, 186], [pa2.cx, pa2.bottom]], "dep");
+      addEdge([[f2.cx + 26, f2.top], [f2.cx + 26, 186], [pb2.cx, 186], [pb2.cx, pb2.bottom]], "dep");
+      // 底部统一实现总线直指 AbstractFactory 顶边正中
+      addTree(af, [f1, f2], "impl", "down");
     } else if (patId === "p-builder") {
       H = 224;
-      body.push(box(10, 26, 142, { name: "Director (指挥者)", attrs: ["- builder : Builder"], methods: ["+ construct()"] }).svg);
-      body.push(box(186, 12, 162, { stereo: "<<abstract>>", name: "Builder", attrs: ["# product : Product"], methods: ["+ buildPartA/B()", "+ getResult()"] }).svg);
-      body.push(box(382, 26, 128, { name: "Product", attrs: ["- partA, partB"], methods: ["+ setPartA/B()"] }).svg);
-      body.push(box(186, 150, 162, { name: "ConcreteBuilder", methods: ["+ buildPartA/B()"] }).svg);
-      body.push(edge("152,62 184,62", "agg"));
-      body.push(edge("348,62 380,62", "agg"));
-      body.push(edge("267,150 267,118", "ext"));
+      var dir = addBox(10, 22, 134, { name: "Director (指挥者)", attrs: ["- builder : Builder"], methods: ["+ construct()"] });
+      var bld = addBox(194, 10, 152, { stereo: "<<abstract>>", name: "Builder", attrs: ["# product : Product"], methods: ["+ buildPartA/B()", "+ getResult()"] });
+      var prd = addBox(396, 22, 114, { name: "Product", attrs: ["- partA, partB"], methods: ["+ setPartA/B()"] });
+      var cb = addBox(194, 148, 152, { name: "ConcreteBuilder", methods: ["+ buildPartA/B()"] });
+      addEdge([[dir.right, dir.cy], [bld.left, dir.cy]], "agg");
+      addEdge([[bld.right, prd.cy], [prd.left, prd.cy]], "agg");
+      addTree(bld, [cb], "ext");
     } else if (patId === "p-proxy") {
-      H = 208;
-      body.push(box(168, 12, 184, { stereo: "<<interface>>", name: "Subject", methods: ["+ request() : void"] }).svg);
-      body.push(box(24, 122, 174, { name: "RealSubject", methods: ["+ request() : void"] }).svg);
-      body.push(box(286, 114, 210, { name: "Proxy", attrs: ["- real : RealSubject"], methods: ["+ pre() / request()"] }).svg);
-      body.push(edge("111,122 111,94 234,94 234,78", "impl"));
-      body.push(edge("391,114 391,94 286,94 286,78", "impl"));
-      body.push(edge("286,154 200,154", "agg", { x: 224, y: 147, t: "持有真实" }));
+      H = 212;
+      var subj = addBox(166, 12, 188, { stereo: "<<interface>>", name: "Subject", methods: ["+ request() : void"] });
+      var real = addBox(22, 124, 170, { name: "RealSubject", methods: ["+ request() : void"] });
+      var prx = addBox(290, 116, 208, { name: "Proxy", attrs: ["- real : RealSubject"], methods: ["+ pre() / request()"] });
+      addTree(subj, [real, prx], "impl");
+      addEdge([[prx.left, real.cy], [real.right, real.cy]], "agg", { x: Math.round((real.right + prx.left) / 2), y: real.cy - 10, t: "持有真实" });
     } else if (patId === "p-adapter") {
-      H = 222;
-      body.push('<text class="uml-subcaption" x="128" y="18">类适配器（继承旧类）</text>');
-      body.push(box(10, 28, 108, { stereo: "<<interface>>", name: "Target", methods: ["+ request()"] }).svg);
-      body.push(box(134, 34, 112, { name: "Adaptee", methods: ["+ specificReq()"] }).svg);
-      body.push(box(52, 144, 148, { name: "ClassAdapter", methods: ["+ request()"] }).svg);
-      body.push(edge("96,144 96,118 64,118 64,94", "impl"));
-      body.push(edge("156,144 156,118 190,118 190,90", "ext"));
-      body.push('<line class="uml-divider" x1="258" y1="12" x2="258" y2="210" stroke-dasharray="4,4"/>');
-      body.push('<text class="uml-subcaption" x="390" y="18">对象适配器（聚合·推荐）</text>');
-      body.push(box(274, 28, 112, { stereo: "<<interface>>", name: "Target", methods: ["+ request()"] }).svg);
-      body.push(box(270, 132, 120, { name: "ObjectAdapter", attrs: ["- adaptee"], methods: ["+ request()"] }).svg);
-      body.push(box(416, 138, 96, { name: "Adaptee", methods: ["+ specificReq()"] }).svg);
-      body.push(edge("330,132 330,94", "impl"));
-      body.push(edge("390,168 414,168", "agg"));
+      H = 228;
+      boxesSvg.push('<text class="uml-subcaption" x="128" y="18">类适配器（继承旧类）</text>');
+      var t1 = addBox(12, 28, 104, { stereo: "<<interface>>", name: "Target", methods: ["+ request()"] });
+      var a1 = addBox(138, 34, 106, { name: "Adaptee", methods: ["+ specificReq()"] });
+      var ca = addBox(54, 148, 148, { name: "ClassAdapter", methods: ["+ request()"] });
+      addEdge([[ca.cx - 28, ca.top], [ca.cx - 28, 122], [t1.cx, 122], [t1.cx, t1.bottom]], "impl");
+      addEdge([[ca.cx + 28, ca.top], [ca.cx + 28, 122], [a1.cx, 122], [a1.cx, a1.bottom]], "ext");
+      boxesSvg.push('<line class="uml-divider" x1="260" y1="12" x2="260" y2="216" stroke-dasharray="4,4"/>');
+      boxesSvg.push('<text class="uml-subcaption" x="392" y="18">对象适配器（聚合·推荐）</text>');
+      var t2 = addBox(274, 28, 104, { stereo: "<<interface>>", name: "Target", methods: ["+ request()"] });
+      var a2 = addBox(402, 34, 106, { name: "Adaptee", methods: ["+ specificReq()"] });
+      var oa = addBox(314, 142, 154, { name: "ObjectAdapter", attrs: ["- adaptee"], methods: ["+ request()"] });
+      addEdge([[oa.cx - 32, oa.top], [oa.cx - 32, 118], [t2.cx, 118], [t2.cx, t2.bottom]], "impl");
+      addEdge([[oa.cx + 32, oa.top], [oa.cx + 32, 118], [a2.cx, 118], [a2.cx, a2.bottom]], "agg", { x: a2.cx + 22, y: 108, t: "聚合" });
     } else if (patId === "p-decorator") {
-      H = 266;
-      body.push(box(156, 10, 194, { stereo: "<<interface>>", name: "Component", methods: ["+ operation() : void"] }).svg);
-      body.push(box(16, 106, 174, { name: "ConcreteComponent", methods: ["+ operation() : void"] }).svg);
-      body.push(box(254, 100, 198, { stereo: "<<abstract>>", name: "Decorator", attrs: ["- comp : Component"], methods: ["+ operation() : void"] }).svg);
-      body.push(box(184, 206, 154, { name: "ConcreteDecoratorA", methods: ["+ addedFunc()"] }).svg);
-      body.push(box(352, 206, 154, { name: "ConcreteDecoratorB", methods: ["+ addedFunc()"] }).svg);
-      body.push(edge("103,106 103,86 220,86 220,76", "impl"));
-      body.push(edge("320,100 320,86 286,86 286,76", "impl"));
-      body.push(edge("452,140 488,140 488,42 352,42", "agg", { x: 458, y: 88, t: "包装" }));
-      body.push(edge("261,206 261,192 330,192 330,180", "ext"));
-      body.push(edge("429,206 429,192 376,192 376,180", "ext"));
+      H = 278;
+      var comp = addBox(152, 10, 194, { stereo: "<<interface>>", name: "Component", methods: ["+ operation() : void"] });
+      var ccomp = addBox(14, 112, 174, { name: "ConcreteComponent", methods: ["+ operation() : void"] });
+      var dec = addBox(246, 106, 198, { stereo: "<<abstract>>", name: "Decorator", attrs: ["- comp : Component"], methods: ["+ operation() : void"] });
+      var da = addBox(182, 218, 152, { name: "ConcreteDecoratorA", methods: ["+ addedFunc()"] });
+      var db = addBox(352, 218, 152, { name: "ConcreteDecoratorB", methods: ["+ addedFunc()"] });
+      addTree(comp, [ccomp, dec], "impl");
+      addTree(dec, [da, db], "ext");
+      addEdge([[dec.right, dec.cy], [486, dec.cy], [486, comp.cy], [comp.right, comp.cy]], "agg", { x: 486, y: Math.round((comp.cy + dec.cy) / 2) + 3, t: "包装" });
     } else if (patId === "p-flyweight") {
-      H = 256;
-      body.push(box(14, 20, 196, { name: "FlyweightFactory", attrs: ["- pool : HashMap"], methods: ["+ getFlyweight(key)"] }).svg);
-      body.push(box(274, 12, 226, { stereo: "<<interface>>", name: "Flyweight", methods: ["+ operation(Unshared)"] }).svg);
-      body.push(box(274, 102, 226, { name: "ConcreteFlyweight", attrs: ["- key (内部共享状态)"], methods: ["+ operation(Unshared)"] }).svg);
-      body.push(box(274, 198, 226, { name: "UnsharedFlyweight (外部状态)", attrs: ["- info : String"] }).svg);
-      body.push(edge("210,50 272,50", "agg", { x: 224, y: 42, t: "池化" }));
-      body.push(edge("387,102 387,78", "impl"));
-      body.push(edge("387,170 387,196", "dep", { x: 394, y: 187, t: "依赖" }));
+      H = 216;
+      var fac = addBox(14, 16, 196, { name: "FlyweightFactory", attrs: ["- pool : HashMap"], methods: ["+ getFlyweight(key)"] });
+      var fw = addBox(284, 14, 222, { stereo: "<<interface>>", name: "Flyweight", methods: ["+ operation(Unshared)"] });
+      var unfw = addBox(14, 134, 196, { name: "UnsharedFlyweight", attrs: ["- info : String (外部状态)"] });
+      var cfw = addBox(284, 126, 222, { name: "ConcreteFlyweight", attrs: ["- key (内部共享状态)"], methods: ["+ operation(Unshared)"] });
+      addEdge([[fac.right, fw.cy], [fw.left, fw.cy]], "agg", { x: Math.round((fac.right + fw.left) / 2), y: fw.cy - 10, t: "池化" });
+      addTree(fw, [cfw], "impl");
+      addEdge([[cfw.left, unfw.cy], [unfw.right, unfw.cy]], "dep", { x: Math.round((unfw.right + cfw.left) / 2), y: unfw.cy - 10, t: "外部状态" });
     } else if (patId === "p-composite") {
-      H = 216;
-      body.push(box(166, 12, 192, { stereo: "<<abstract>>", name: "Component (构件)", methods: ["+ operation() : void"] }).svg);
-      body.push(box(58, 114, 210, { name: "Composite (树枝/文件夹)", attrs: ["- children : List<Component>"], methods: ["+ add() / remove() / operation()"] }).svg);
-      body.push(box(318, 126, 174, { name: "Leaf (叶子/文件)", methods: ["+ operation() : void"] }).svg);
-      body.push(edge("180,114 180,92 240,92 240,78", "ext"));
-      body.push(edge("405,126 405,92 288,92 288,78", "ext"));
-      body.push(edge("58,154 22,154 22,44 164,44", "agg", { x: 28, y: 98, t: "自聚合 0..*" }));
+      H = 224;
+      var cpn = addBox(166, 12, 192, { stereo: "<<abstract>>", name: "Component (构件)", methods: ["+ operation() : void"] });
+      var cmp = addBox(66, 120, 206, { name: "Composite (树枝/文件夹)", attrs: ["- children : List<Component>"], methods: ["+ add() / remove() / operation()"] });
+      var leaf = addBox(322, 130, 178, { name: "Leaf (叶子/文件)", methods: ["+ operation() : void"] });
+      addTree(cpn, [cmp, leaf], "ext");
+      addEdge([[cmp.left, cmp.cy], [24, cmp.cy], [24, cpn.cy], [cpn.left, cpn.cy]], "agg", { x: 56, y: Math.round((cpn.cy + cmp.cy) / 2) + 3, t: "自聚合 0..*" });
     } else if (patId === "p-strategy") {
-      H = 208;
-      body.push(box(16, 18, 192, { name: "Context (环境类)", attrs: ["- strategy : Strategy"], methods: ["+ setStrategy()", "+ execute()"] }).svg);
-      body.push(box(276, 18, 214, { stereo: "<<interface>>", name: "Strategy", methods: ["+ strategyMethod()"] }).svg);
-      body.push(box(240, 134, 130, { name: "ConcreteStrategyA", methods: ["+ strategyMethod()"] }).svg);
-      body.push(box(382, 134, 130, { name: "ConcreteStrategyB", methods: ["+ strategyMethod()"] }).svg);
-      body.push(edge("208,54 274,54", "agg"));
-      body.push(edge("305,134 305,108 358,108 358,84", "impl"));
-      body.push(edge("447,134 447,108 408,108 408,84", "impl"));
-    } else if (patId === "p-chain") {
-      H = 228;
-      body.push(box(144, 30, 224, { stereo: "<<abstract>>", name: "Handler (处理者)", attrs: ["- next : Handler"], methods: ["+ setNext(Handler)", "+ handleRequest()"] }).svg);
-      body.push(box(48, 156, 186, { name: "ConcreteHandler1", methods: ["+ handleRequest()"] }).svg);
-      body.push(box(286, 156, 186, { name: "ConcreteHandler2", methods: ["+ handleRequest()"] }).svg);
-      body.push(edge("368,68 424,68 424,10 318,10 318,28", "agg", { x: 430, y: 42, t: "自关联 next" }));
-      body.push(edge("141,156 141,134 226,134 226,124", "ext"));
-      body.push(edge("379,156 379,134 286,134 286,124", "ext"));
-    } else if (patId === "p-observer") {
       H = 216;
-      body.push(box(16, 14, 208, { stereo: "<<abstract>>", name: "Subject (抽象主题)", attrs: ["# observers : List"], methods: ["+ add() / notify()"] }).svg);
-      body.push(box(296, 18, 202, { stereo: "<<interface>>", name: "Observer", methods: ["+ update() / response()"] }).svg);
-      body.push(box(16, 138, 208, { name: "ConcreteSubject", methods: ["+ notify()"] }).svg);
-      body.push(box(262, 138, 120, { name: "ConcreteObs1", methods: ["+ update()"] }).svg);
-      body.push(box(392, 138, 120, { name: "ConcreteObs2", methods: ["+ update()"] }).svg);
-      body.push(edge("224,52 294,52", "agg", { x: 242, y: 44, t: "1对多" }));
-      body.push(edge("120,138 120,108", "ext"));
-      body.push(edge("322,138 322,110 374,110 374,84", "impl"));
-      body.push(edge("452,138 452,110 420,110 420,84", "impl"));
+      var ctx = addBox(14, 18, 190, { name: "Context (环境类)", attrs: ["- strategy : Strategy"], methods: ["+ setStrategy()", "+ execute()"] });
+      var stg = addBox(278, 18, 214, { stereo: "<<interface>>", name: "Strategy", methods: ["+ strategyMethod()"] });
+      var s1 = addBox(244, 138, 128, { name: "ConcreteStrategyA", methods: ["+ strategyMethod()"] });
+      var s2 = addBox(384, 138, 128, { name: "ConcreteStrategyB", methods: ["+ strategyMethod()"] });
+      addEdge([[ctx.right, stg.cy], [stg.left, stg.cy]], "agg");
+      addTree(stg, [s1, s2], "impl");
+    } else if (patId === "p-chain") {
+      H = 242;
+      var hdl = addBox(142, 34, 224, { stereo: "<<abstract>>", name: "Handler (处理者)", attrs: ["- next : Handler"], methods: ["+ setNext(Handler)", "+ handleRequest()"] });
+      var h1 = addBox(44, 168, 186, { name: "ConcreteHandler1", methods: ["+ handleRequest()"] });
+      var h2 = addBox(290, 168, 186, { name: "ConcreteHandler2", methods: ["+ handleRequest()"] });
+      addEdge([[hdl.right, hdl.cy], [440, hdl.cy], [440, 10], [hdl.cx + 56, 10], [hdl.cx + 56, hdl.top]], "agg", { x: 472, y: 48, t: "自关联 next" });
+      addTree(hdl, [h1, h2], "ext");
+    } else if (patId === "p-observer") {
+      H = 224;
+      var sub = addBox(14, 14, 206, { stereo: "<<abstract>>", name: "Subject (抽象主题)", attrs: ["# observers : List"], methods: ["+ add() / notify()"] });
+      var obs = addBox(294, 18, 204, { stereo: "<<interface>>", name: "Observer", methods: ["+ update() / response()"] });
+      var csub = addBox(14, 142, 206, { name: "ConcreteSubject", methods: ["+ notify()"] });
+      var o1 = addBox(262, 142, 120, { name: "ConcreteObs1", methods: ["+ update()"] });
+      var o2 = addBox(392, 142, 120, { name: "ConcreteObs2", methods: ["+ update()"] });
+      addEdge([[sub.right, obs.cy], [obs.left, obs.cy]], "agg", { x: Math.round((sub.right + obs.left) / 2), y: obs.cy - 10, t: "1对多" });
+      addTree(sub, [csub], "ext");
+      addTree(obs, [o1, o2], "impl");
     } else if (patId === "p-mediator") {
-      H = 228;
-      body.push(box(16, 14, 204, { stereo: "<<abstract>>", name: "Mediator (中介者)", methods: ["+ register(Colleague)", "+ relay(Colleague)"] }).svg);
-      body.push(box(294, 14, 210, { stereo: "<<abstract>>", name: "Colleague (同事类)", attrs: ["# mediator : Mediator"], methods: ["+ send() / receive()"] }).svg);
-      body.push(box(16, 136, 204, { name: "ConcreteMediator", attrs: ["- colleagues : List"], methods: ["+ register() / relay()"] }).svg);
-      body.push(box(274, 148, 114, { name: "Colleague1", methods: ["+ send/recv()"] }).svg);
-      body.push(box(398, 148, 114, { name: "Colleague2", methods: ["+ send/recv()"] }).svg);
-      body.push(edge("294,50 222,50", "agg"));
-      body.push(edge("118,136 118,94", "ext"));
-      body.push(edge("220,168 252,168 252,82 292,82", "agg", { x: 226, y: 124, t: "转发" }));
-      body.push(edge("331,148 331,126 376,126 376,108", "ext"));
-      body.push(edge("455,148 455,126 422,126 422,108", "ext"));
+      H = 236;
+      var med = addBox(14, 14, 202, { stereo: "<<abstract>>", name: "Mediator (中介者)", methods: ["+ register(Colleague)", "+ relay(Colleague)"] });
+      var col = addBox(296, 14, 208, { stereo: "<<abstract>>", name: "Colleague (同事类)", attrs: ["# mediator : Mediator"], methods: ["+ send() / receive()"] });
+      var cmed = addBox(14, 140, 202, { name: "ConcreteMediator", attrs: ["- colleagues : List"], methods: ["+ register() / relay()"] });
+      var c1 = addBox(278, 154, 110, { name: "Colleague1", methods: ["+ send/recv()"] });
+      var c2 = addBox(400, 154, 110, { name: "Colleague2", methods: ["+ send/recv()"] });
+      addEdge([[col.left, med.top + 30], [med.right, med.top + 30]], "agg");
+      addTree(med, [cmed], "ext");
+      addEdge([[cmed.right, cmed.cy], [254, cmed.cy], [254, col.bottom - 16], [col.left, col.bottom - 16]], "agg", { x: 254, y: 126, t: "转发" });
+      addTree(col, [c1, c2], "ext");
     } else if (patId === "p-visitor") {
-      H = 260;
-      body.push(box(14, 12, 202, { stereo: "<<interface>>", name: "Visitor (访问者)", methods: ["+ visit(ElementA)", "+ visit(ElementB)"] }).svg);
-      body.push(box(302, 16, 204, { stereo: "<<interface>>", name: "Element (元素)", methods: ["+ accept(Visitor)"] }).svg);
-      body.push(box(12, 118, 98, { name: "VisitorA", methods: ["+ visit()"] }).svg);
-      body.push(box(120, 118, 98, { name: "VisitorB", methods: ["+ visit()"] }).svg);
-      body.push(box(294, 118, 102, { name: "ElementA", methods: ["+ accept(v)"] }).svg);
-      body.push(box(406, 118, 102, { name: "ElementB", methods: ["+ accept(v)"] }).svg);
-      body.push(box(14, 190, 204, { name: "ObjectStructure", attrs: ["- list : List<Element>"], methods: ["+ accept(Visitor)"] }).svg);
-      body.push(edge("216,36 300,36", "dep", { x: 245, y: 31, t: "visit" }));
-      body.push(edge("302,54 218,54", "dep", { x: 240, y: 49, t: "accept" }));
-      body.push(edge("61,118 61,102 96,102 96,92", "impl"));
-      body.push(edge("169,118 169,102 134,102 134,92", "impl"));
-      body.push(edge("345,118 345,100 384,100 384,82", "impl"));
-      body.push(edge("457,118 457,100 424,100 424,82", "impl"));
-      body.push(edge("218,224 258,224 258,74 300,74", "agg"));
+      H = 276;
+      var vis = addBox(12, 12, 202, { stereo: "<<interface>>", name: "Visitor (访问者)", methods: ["+ visit(ElementA)", "+ visit(ElementB)"] });
+      var elm = addBox(304, 18, 204, { stereo: "<<interface>>", name: "Element (元素)", methods: ["+ accept(Visitor)"] });
+      var va = addBox(12, 128, 96, { name: "VisitorA", methods: ["+ visit()"] });
+      var vb = addBox(118, 128, 96, { name: "VisitorB", methods: ["+ visit()"] });
+      var ea = addBox(296, 128, 100, { name: "ElementA", methods: ["+ accept(v)"] });
+      var eb = addBox(408, 128, 100, { name: "ElementB", methods: ["+ accept(v)"] });
+      var ost = addBox(12, 202, 202, { name: "ObjectStructure", attrs: ["- list : List<Element>"], methods: ["+ accept(Visitor)"] });
+      var midX = Math.round((vis.right + elm.left) / 2);
+      addEdge([[vis.right, elm.top + 16], [elm.left, elm.top + 16]], "dep", { x: midX, y: elm.top + 8, t: "visit" });
+      addEdge([[elm.left, elm.top + 42], [vis.right, elm.top + 42]], "dep", { x: midX, y: elm.top + 34, t: "accept" });
+      addTree(vis, [va, vb], "impl");
+      addTree(elm, [ea, eb], "impl");
+      addEdge([[ost.right, ost.cy], [258, ost.cy], [258, elm.bottom - 8], [elm.left, elm.bottom - 8]], "agg");
     }
 
     var defs =
       '<defs>' +
-        '<marker id="tri-' + uid + '" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="11" markerHeight="10" orient="auto">' +
-          '<polygon points="1,1 12,6 1,11" fill="var(--bg)" stroke="var(--ink-2)" stroke-width="1.35"/>' +
+        '<marker id="tri-' + uid + '" viewBox="0 0 12 10" refX="11.4" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">' +
+          '<polygon points="1,1 11,5 1,9" fill="var(--panel-2)" stroke="var(--ink-2)" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="none"/>' +
         '</marker>' +
-        '<marker id="arr-' + uid + '" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="8" orient="auto">' +
-          '<polyline points="2,1 10,5 2,9" fill="none" stroke="var(--ink-2)" stroke-width="1.4"/>' +
+        '<marker id="arr-' + uid + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">' +
+          '<polyline points="2,1.5 9,5 2,8.5" fill="none" stroke="var(--ink-2)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>' +
         '</marker>' +
-        '<marker id="arr-a-' + uid + '" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="8" orient="auto">' +
-          '<polyline points="2,1 10,5 2,9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>' +
+        '<marker id="arr-a-' + uid + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">' +
+          '<polyline points="2,1.5 9,5 2,8.5" fill="none" stroke="var(--accent)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>' +
         '</marker>' +
-        '<marker id="dia-' + uid + '" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto">' +
-          '<polygon points="1,5 7,1 14,5 7,9" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4"/>' +
+        '<marker id="dia-' + uid + '" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="14" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">' +
+          '<polygon points="1,5 7,1.4 13,5 7,8.6" fill="var(--panel-2)" stroke="var(--accent)" stroke-width="1.35" stroke-linejoin="miter" stroke-dasharray="none"/>' +
         '</marker>' +
       '</defs>';
 
-    return '<div class="uml-svg-wrap"><svg class="uml-svg" viewBox="0 0 520 ' + H + '" role="img" aria-label="UML类图">' + defs + body.join("") + '</svg></div>';
+    return '<div class="uml-svg-wrap"><svg class="uml-svg" viewBox="0 0 520 ' + H + '" role="img" aria-label="UML类图">' + defs + boxesSvg.join("") + edgesSvg.join("") + '</svg></div>';
   }
 
   var p3Cat = "all";
