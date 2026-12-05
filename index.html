@@ -1,0 +1,2946 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#F0ECE5" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23176C6B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='monospace' font-weight='800' font-size='28'%3EDP%3C/text%3E%3C/svg%3E" />
+<title>软件设计模式 · 期末冲刺刷题台</title>
+<style>
+  /* finesse · Warm Stone × Deep Teal + Ochre · product register · single-file offline app */
+  :root {
+    --page: #F0ECE5;
+    --bg: #FFFFFF;
+    --panel-2: #F8F6F2;
+    --panel-hover: #EFECE5;
+    --border: rgba(41, 36, 30, 0.09);
+    --border-strong: rgba(41, 36, 30, 0.18);
+
+    --ink-1: #191612;
+    --ink-2: #4F473C;
+    --ink-3: #786D5C;
+
+    --accent: #176C6B;
+    --accent-hover: #115352;
+    --accent-soft: rgba(23, 108, 107, 0.10);
+    --accent-border: rgba(23, 108, 107, 0.28);
+    --on-accent: #FFFFFF;
+
+    --amber: #A66510;
+    --amber-soft: rgba(183, 122, 22, 0.12);
+    --amber-border: rgba(183, 122, 22, 0.34);
+
+    --ok: #1D7A4E;
+    --ok-soft: rgba(29, 122, 78, 0.11);
+    --ok-border: rgba(29, 122, 78, 0.36);
+
+    --err: #C0453C;
+    --err-soft: rgba(192, 69, 60, 0.10);
+    --err-border: rgba(192, 69, 60, 0.36);
+
+    --cat-create-bg: rgba(45, 91, 216, 0.10);
+    --cat-create-fg: #264EB8;
+    --cat-struct-bg: rgba(23, 108, 107, 0.11);
+    --cat-struct-fg: #135B5A;
+    --cat-behave-bg: rgba(124, 63, 158, 0.10);
+    --cat-behave-fg: #6E348F;
+
+    --code-bg: #181C22;
+    --code-fg: #EAEFF6;
+    --code-key: #7AD6CE;
+    --code-blank-bg: #2D3542;
+    --code-blank-hover: #3B4658;
+
+    --topbar-bg: rgba(240, 236, 229, 0.88);
+    --seg-bg: rgba(41, 36, 30, 0.06);
+
+    --shadow: 0 1px 2px rgba(41, 36, 30, 0.04), 0 6px 18px -6px rgba(41, 36, 30, 0.08);
+    --shadow-md: 0 4px 14px rgba(41, 36, 30, 0.08), 0 12px 30px -12px rgba(41, 36, 30, 0.10);
+    --shadow-lg: 0 24px 64px -20px rgba(25, 22, 18, 0.34);
+
+    --r-lg: 18px;
+    --r: 13px;
+    --r-sm: 9px;
+    --nav-h: 112px;
+    --z-sticky: 30;
+    --z-nav: 50;
+    --z-modal: 120;
+
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+  }
+
+  html[data-theme="dark"] {
+    --page: #141716;
+    --bg: #1C2120;
+    --panel-2: #242B29;
+    --panel-hover: #2C3532;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+
+    --ink-1: #F3F1EC;
+    --ink-2: #C9C5BC;
+    --ink-3: #959086;
+
+    --accent: #32B8AC;
+    --accent-hover: #279E93;
+    --accent-soft: rgba(50, 184, 172, 0.14);
+    --accent-border: rgba(50, 184, 172, 0.34);
+    --on-accent: #0B1918;
+
+    --amber: #E8A849;
+    --amber-soft: rgba(232, 168, 73, 0.14);
+    --amber-border: rgba(232, 168, 73, 0.36);
+
+    --ok: #46C486;
+    --ok-soft: rgba(70, 196, 134, 0.14);
+    --ok-border: rgba(70, 196, 134, 0.36);
+
+    --err: #EE7267;
+    --err-soft: rgba(238, 114, 103, 0.14);
+    --err-border: rgba(238, 114, 103, 0.38);
+
+    --cat-create-bg: rgba(94, 140, 255, 0.16);
+    --cat-create-fg: #8BB0FF;
+    --cat-struct-bg: rgba(50, 184, 172, 0.16);
+    --cat-struct-fg: #5BD8CC;
+    --cat-behave-bg: rgba(181, 123, 216, 0.16);
+    --cat-behave-fg: #CCA0E8;
+
+    --code-bg: #11151B;
+    --code-fg: #E6EDF6;
+    --code-key: #5CE1D4;
+    --code-blank-bg: #27303C;
+    --code-blank-hover: #354152;
+
+    --topbar-bg: rgba(20, 23, 22, 0.88);
+    --seg-bg: rgba(255, 255, 255, 0.06);
+
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+    --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.60);
+  }
+
+  * {
+    box-sizing: border-box;
+    caret-color: transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+  input, textarea { caret-color: var(--accent); }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    background: var(--page);
+    color: var(--ink-1);
+    line-height: 1.62;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { overflow-wrap: anywhere; min-width: 0; }
+
+  button, a, .tab-btn, .opt-btn, .q-dot, .sa-top, .pat-head, .code-blank, .modal-close, .switch-label {
+    user-select: none;
+    -webkit-user-select: none;
+    outline: none;
+  }
+  button:focus-visible, .opt-btn:focus-visible, .q-dot:focus-visible, input:focus-visible {
+    box-shadow: 0 0 0 2.5px var(--accent-border);
+  }
+
+  /* =============================================
+     Top Sticky Navigation
+     ============================================= */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+    background: var(--topbar-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 12px 18px 10px;
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--on-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px var(--accent-soft);
+  }
+  .brand-text { min-width: 0; }
+  .brand h1 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    line-height: 1.25;
+  }
+  .exam-chip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    white-space: nowrap;
+  }
+  .brand-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--ink-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .kpi-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .kpi-chip {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--ink-3);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .kpi-chip strong { color: var(--ink-1); font-variant-numeric: tabular-nums; }
+  .kpi-chip.ok strong { color: var(--ok); }
+  .kpi-chip.err strong { color: var(--err); }
+
+  .pill-action {
+    border: 1px solid var(--amber-border);
+    background: var(--amber-soft);
+    color: var(--amber);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.14s ease, background 0.14s ease;
+  }
+  .pill-action:hover { transform: translateY(-1px); }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink-2);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .icon-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  /* Segmented Tab Bar */
+  .tabs-wrap {
+    display: flex;
+    gap: 4px;
+    background: var(--seg-bg);
+    padding: 4px;
+    border-radius: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1 0 auto;
+    border: none;
+    background: transparent;
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-3);
+    cursor: pointer;
+    white-space: nowrap;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--ink-1); }
+  .tab-btn.active {
+    background: var(--bg);
+    color: var(--accent);
+    box-shadow: 0 1px 4px rgba(25, 22, 18, 0.08);
+  }
+  .tab-badge {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  .tab-btn.active .tab-badge {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+
+  /* =============================================
+     Main Layout
+     ============================================= */
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 18px 18px 80px;
+  }
+  .tab-panel { display: none; animation: panelIn 0.16s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Compact progress ribbon on mobile */
+  .mobile-kpi-bar {
+    display: none;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 12px;
+    padding-bottom: 2px;
+  }
+  .mobile-kpi-bar::-webkit-scrollbar { display: none; }
+
+  /* Info Strip */
+  .info-strip {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .info-strip p { margin: 0; font-size: 13px; color: var(--ink-2); min-width: 0; }
+  .info-strip strong { color: var(--ink-1); }
+
+  /* Toolbar */
+  .toolbar {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 10px 13px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink-2);
+    padding: 6px 11px;
+    min-height: 34px;
+    border-radius: var(--r-sm);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.14s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .btn.active, .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+  .btn-amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+  .btn-amber:hover { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+  .btn-ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+  .btn-danger { background: var(--err-soft); border-color: var(--err-border); color: var(--err); }
+  .btn-danger:hover { border-color: var(--err); color: var(--err); background: var(--err-soft); }
+
+  /* Switch toggle */
+  .switch-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+    white-space: nowrap;
+    padding: 4px 8px;
+    border-radius: var(--r-sm);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    min-height: 34px;
+  }
+  .switch-label input {
+    accent-color: var(--accent);
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .search-input {
+    border: 1px solid var(--border-strong);
+    background: var(--panel-2);
+    color: var(--ink-1);
+    border-radius: var(--r-sm);
+    padding: 6px 12px;
+    min-height: 34px;
+    font-family: inherit;
+    font-size: 12.5px;
+    width: 220px;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .search-input::placeholder { color: var(--ink-3); }
+  .search-input:focus { border-color: var(--accent); background: var(--bg); }
+
+  /* Tags */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .tag-ch { background: var(--panel-2); color: var(--ink-3); border: 1px solid var(--border); }
+  .tag-hot { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+  .tag-create { background: var(--cat-create-bg); color: var(--cat-create-fg); }
+  .tag-struct { background: var(--cat-struct-bg); color: var(--cat-struct-fg); }
+  .tag-behave { background: var(--cat-behave-bg); color: var(--cat-behave-fg); }
+
+  /* =============================================
+     TAB 1: MCQ Workspace + Mock Result Banner
+     ============================================= */
+  .mock-result {
+    display: none;
+    background: var(--bg);
+    border: 1.5px solid var(--accent-border);
+    border-left: 5px solid var(--accent);
+    border-radius: var(--r);
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-md);
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .mock-result.show { display: flex; }
+  .mock-score-big {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    margin-right: 8px;
+  }
+
+  .mcq-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 16px;
+    align-items: start;
+  }
+  .mcq-workspace.list-layout { grid-template-columns: minmax(0, 1fr); }
+  .mcq-workspace.list-layout .answer-sheet { display: none; }
+
+  .mcq-list { display: grid; gap: 13px; min-width: 0; }
+  .mcq-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .mcq-card.answered-ok { border-left: 4px solid var(--ok); }
+  .mcq-card.answered-err { border-left: 4px solid var(--err); }
+
+  .mcq-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .mcq-q {
+    font-weight: 700;
+    font-size: 15.5px;
+    color: var(--ink-1);
+    line-height: 1.58;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .mcq-idx {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    margin-right: 6px;
+  }
+
+  .options-grid { display: grid; gap: 9px; }
+  .opt-btn {
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: var(--panel-2);
+    border-radius: var(--r);
+    padding: 12px 14px;
+    min-height: 46px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink-1);
+    cursor: pointer;
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    line-height: 1.5;
+    transition: border-color 0.14s, background 0.14s, transform 0.12s;
+  }
+  .opt-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .opt-btn:active { transform: scale(0.995); }
+  .opt-letter {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.is-correct {
+    background: var(--ok-soft);
+    border-color: var(--ok-border);
+  }
+  .opt-btn.is-correct .opt-letter {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #FFFFFF;
+  }
+  .opt-btn.is-wrong {
+    background: var(--err-soft);
+    border-color: var(--err-border);
+  }
+  .opt-btn.is-wrong .opt-letter {
+    background: var(--err);
+    border-color: var(--err);
+    color: #FFFFFF;
+  }
+
+  .mcq-explain {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: var(--r-sm);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    font-size: 13px;
+    color: var(--ink-2);
+    display: none;
+  }
+  .mcq-explain.show { display: block; }
+  .mcq-explain strong { color: var(--accent); }
+
+  .focus-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    gap: 10px;
+  }
+  .kbd-hint { font-size: 12px; color: var(--ink-3); }
+  .kbd {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--panel-2);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-2);
+  }
+
+  /* Answer Sheet */
+  .answer-sheet {
+    position: sticky;
+    top: var(--nav-h);
+    z-index: var(--z-sticky);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sheet-bar-track {
+    height: 6px;
+    background: var(--panel-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 11px;
+    border: 1px solid var(--border);
+  }
+  .sheet-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .sheet-toggle-mobile {
+    display: none;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .q-dot {
+    height: 29px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.12s, background 0.12s, color 0.12s;
+  }
+  .q-dot:hover { border-color: var(--accent); color: var(--accent); }
+  .q-dot.ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+  .q-dot.err { background: var(--err-soft); border-color: var(--err-border); color: var(--err); }
+  .q-dot.cur {
+    box-shadow: 0 0 0 2px var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .q-dot.ok.cur { background: var(--ok-soft); color: var(--ok); }
+  .q-dot.err.cur { background: var(--err-soft); color: var(--err); }
+
+  /* =============================================
+     TAB 2: Short Answers
+     ============================================= */
+  .sa-list { display: grid; gap: 11px; }
+  .sa-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 15px 18px;
+    box-shadow: var(--shadow);
+  }
+  .sa-card.mastered { border-left: 4px solid var(--ok); }
+  .sa-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .sa-title {
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--ink-1);
+    min-width: 0;
+  }
+  .sa-body {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .sa-card.open .sa-body { display: block; }
+  .key-box {
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    border-radius: var(--r-sm);
+    padding: 10px 13px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--ink-1);
+  }
+  .key-box strong { color: var(--amber); }
+  .orig-ans {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 11px 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    color: var(--ink-2);
+  }
+
+  /* =============================================
+     TAB 3: 13 Patterns Visual Cards
+     ============================================= */
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .pat-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 17px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-width: 0;
+  }
+  .pat-card.mastered { border-top: 4px solid var(--ok); }
+  .pat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pat-name {
+    font-size: 15.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .uml-box {
+    font-family: var(--font-mono);
+    font-size: 11.8px;
+    line-height: 1.55;
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 13px 15px;
+    border-radius: var(--r);
+    overflow-x: auto;
+    white-space: pre;
+    margin: 0;
+  }
+  .signal-box {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--ink-1);
+    padding: 9px 12px;
+    border-radius: var(--r-sm);
+    font-size: 12.8px;
+  }
+  .signal-box strong { color: var(--accent); }
+  .pat-detail { display: grid; gap: 8px; font-size: 13px; }
+  .pat-detail-row {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 9px 12px;
+    color: var(--ink-2);
+  }
+  .pat-detail-row strong {
+    display: block;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+
+  body.blind-mode .pat-card:not(.revealed) .pat-secret {
+    filter: blur(9px);
+    opacity: 0.42;
+    user-select: none;
+    pointer-events: none;
+  }
+  body.blind-mode .pat-card:not(.revealed) .pat-name-text {
+    background: var(--border-strong);
+    color: transparent;
+    border-radius: 6px;
+    padding: 0 10px;
+  }
+  .blind-reveal-btn { display: none; }
+  body.blind-mode .blind-reveal-btn { display: inline-flex; }
+
+  /* =============================================
+     TAB 4: Code Analysis & Print Templates
+     ============================================= */
+  .code-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+  .code-pre {
+    font-family: var(--font-mono);
+    font-size: 12.3px;
+    line-height: 1.6;
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 14px 16px;
+    border-radius: var(--r);
+    overflow-x: auto;
+    margin: 0;
+    white-space: pre;
+  }
+  .code-key { color: var(--code-key); font-weight: 700; }
+  .code-blank {
+    background: var(--code-blank-bg);
+    color: transparent;
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.4);
+    border-radius: 4px;
+    padding: 1px 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .code-blank:hover { background: var(--code-blank-hover); }
+  .code-blank.shown {
+    background: rgba(29, 122, 78, 0.35);
+    border-bottom-color: #46C486;
+    color: #9CF2C4;
+  }
+  .ans-drawer {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: var(--ok-soft);
+    border: 1px solid var(--ok-border);
+    border-radius: var(--r-sm);
+    font-size: 13px;
+    color: var(--ink-1);
+  }
+  .ans-drawer.open { display: block; }
+  .ans-drawer pre {
+    margin: 7px 0 0;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    background: var(--bg);
+    color: var(--ink-1);
+    padding: 9px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    white-space: pre-wrap;
+  }
+
+  /* =============================================
+     Modal: Dual-Tab Quick Reference Handbook
+     ============================================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 18, 17, 0.56);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: var(--z-modal);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-lg);
+    max-width: 780px;
+    width: 100%;
+    max-height: 86dvh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--panel-2);
+  }
+  .modal-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .modal-close {
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--ink-2);
+    flex-shrink: 0;
+  }
+  .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+  .modal-body {
+    padding: 15px 18px 20px;
+    overflow-y: auto;
+    display: grid;
+    gap: 9px;
+  }
+  .ref-row {
+    display: grid;
+    grid-template-columns: 156px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+  .ref-name { font-weight: 800; color: var(--accent); }
+  .ref-desc { color: var(--ink-2); min-width: 0; }
+  .ref-desc strong { color: var(--ink-1); }
+  .ref-sec-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--amber);
+    margin: 6px 0 2px;
+    letter-spacing: 0.02em;
+  }
+  .ref-mono {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 12.5px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 44px 18px;
+    color: var(--ink-3);
+    background: var(--bg);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--r-lg);
+  }
+
+  .toast {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    background: var(--ink-1);
+    color: var(--bg);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.18s ease;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* =============================================
+     Responsive Mobile Floor (320 / 375 / 414 / 768)
+     ============================================= */
+  @media (max-width: 960px) {
+    .pattern-grid { grid-template-columns: minmax(0, 1fr); }
+    .mcq-workspace { grid-template-columns: minmax(0, 1fr); }
+    .answer-sheet { position: static; }
+  }
+
+  @media (max-width: 768px) {
+    .topbar-inner { padding: 9px 12px 8px; }
+    .header-row { margin-bottom: 8px; }
+    .brand-mark { width: 30px; height: 30px; font-size: 12px; border-radius: 8px; }
+    .brand h1 { font-size: 14px; white-space: nowrap; }
+    .brand-sub { display: none; }
+    .kpi-row { display: none; }
+    .mobile-kpi-bar { display: flex; }
+
+    .container { padding: 10px 12px 68px; }
+    .info-strip { padding: 9px 12px; margin-bottom: 10px; }
+    .info-strip p { display: none; }
+    .toolbar { padding: 8px 10px; margin-bottom: 10px; gap: 6px; }
+    #mcqChapterFilters, #saFilters, #p3CatFilters {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      width: 100%;
+      padding-bottom: 2px;
+    }
+    #mcqChapterFilters::-webkit-scrollbar,
+    #saFilters::-webkit-scrollbar,
+    #p3CatFilters::-webkit-scrollbar { display: none; }
+    .btn { min-height: 32px; padding: 5px 10px; font-size: 12px; }
+    .switch-label { min-height: 32px; font-size: 12px; }
+
+    .mcq-card { padding: 14px 14px; border-radius: var(--r); }
+    .mcq-head { margin-bottom: 11px; }
+    .mcq-q { font-size: 14.5px; }
+    .opt-btn { padding: 10px 12px; font-size: 13.5px; min-height: 44px; }
+    .kbd-hint { display: none; }
+
+    .sheet-toggle-mobile { display: inline-flex; }
+    .answer-sheet:not(.mobile-open) .sheet-body { display: none; }
+    .answer-sheet.mobile-open .sheet-body { display: block; margin-top: 10px; }
+
+    .search-input { width: 100%; }
+    .ref-row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+    .tab-btn { padding: 7px 11px; font-size: 12.5px; }
+    .pill-action { padding: 5px 10px; font-size: 11.5px; }
+    .exam-chip { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="header-row">
+      <div class="brand">
+        <div class="brand-mark">DP</div>
+        <div class="brand-text">
+          <h1>软件设计模式 · 期末刷题台 <span class="exam-chip">闭卷全题型 · 12-07</span></h1>
+          <p class="brand-sub">原题库单选 67 + 简答 44 · 第三/四大题 13 圈重点（含 5.1 装饰，各 15 分）</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="kpi-row">
+          <span class="kpi-chip">单选 <strong id="kpiMcq">0/67</strong></span>
+          <span class="kpi-chip ok">正确率 <strong id="kpiAcc">--</strong></span>
+          <span class="kpi-chip err">错题 <strong id="kpiErr">0</strong></span>
+          <span class="kpi-chip">简答 <strong id="kpiSa">0/44</strong></span>
+          <span class="kpi-chip">13模式 <strong id="kpiPat">0/13</strong></span>
+        </div>
+        <button type="button" class="pill-action" id="openCheatBtn">⚡ 速查宝典</button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="切换深色/浅色主题" aria-label="切换主题">🌙</button>
+      </div>
+    </div>
+
+    <nav class="tabs-wrap" role="tablist">
+      <button class="tab-btn active" data-tab="tab-mcq">① 单选题库 <span class="tab-badge">67</span></button>
+      <button class="tab-btn" data-tab="tab-sa">② 简答题库 <span class="tab-badge">44</span></button>
+      <button class="tab-btn" data-tab="tab-p3">③ 第三大题·认图 <span class="tab-badge">13</span></button>
+      <button class="tab-btn" data-tab="tab-p4">④ 第四大题·代码 <span class="tab-badge">15分</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Mobile-only compact KPI ribbon -->
+  <div class="mobile-kpi-bar">
+    <span class="kpi-chip">单选 <strong id="mKpiMcq">0/67</strong></span>
+    <span class="kpi-chip ok">正确率 <strong id="mKpiAcc">--</strong></span>
+    <span class="kpi-chip err">错题 <strong id="mKpiErr">0</strong></span>
+    <span class="kpi-chip">简答 <strong id="mKpiSa">0/44</strong></span>
+    <span class="kpi-chip">13模式 <strong id="mKpiPat">0/13</strong></span>
+  </div>
+
+  <!-- TAB 1: MCQ -->
+  <section class="tab-panel active" id="tab-mcq">
+    <div class="info-strip">
+      <p><strong>第一大题（10 道单选）直接从这 67 道原题抽！</strong>碰到未画圈的 10 个模式，点右上角 <strong>「⚡ 速查宝典」</strong> 瞄一眼暗号即秒选。</p>
+      <div class="btn-group">
+        <label class="switch-label" title="答对后 0.65 秒自动跳到下一题，答错停在原地看解析">
+          <input type="checkbox" id="autoNextToggle" />
+          <span>答对自动下题</span>
+        </label>
+        <button class="btn active" id="viewFocusBtn">沉浸模式</button>
+        <button class="btn" id="viewListBtn">列表模式</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="btn-group" id="mcqChapterFilters">
+        <button class="btn active" data-ch="all">全部(67)</button>
+        <button class="btn" data-ch="1">1章</button>
+        <button class="btn" data-ch="2">2章</button>
+        <button class="btn" data-ch="3">3章</button>
+        <button class="btn" data-ch="4">4章</button>
+        <button class="btn" data-ch="5">5章</button>
+        <button class="btn" data-ch="6">6章</button>
+        <button class="btn" data-ch="7">7章</button>
+        <button class="btn" data-ch="8">8章</button>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-amber" id="mcqWrongOnlyBtn">只看错题</button>
+        <button class="btn" id="mcqRetryWrongBtn" style="display:none;">重置错题重刷</button>
+        <button class="btn" id="mcqUnansweredBtn">只看未做</button>
+        <button class="btn btn-primary" id="mcqMock10Btn">模拟抽 10 题</button>
+        <button class="btn btn-danger" id="mcqResetBtn">清空</button>
+      </div>
+    </div>
+
+    <!-- Mock 10 Score Banner -->
+    <div class="mock-result" id="mockResultBanner">
+      <div>
+        <span class="mock-score-big" id="mockScoreVal">100 分</span>
+        <span id="mockScoreDesc" style="color:var(--ink-2);font-size:13.5px;">本次模拟 10 题全部完成！</span>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-amber" id="mockReviewWrongBtn">只看本次错题</button>
+        <button class="btn btn-primary" id="mockAgainBtn">再来一套 10 题</button>
+      </div>
+    </div>
+
+    <div class="mcq-workspace" id="mcqWorkspace">
+      <div class="mcq-list" id="mcqList"></div>
+      <aside class="answer-sheet" id="answerSheet">
+        <button type="button" class="btn sheet-toggle-mobile" id="sheetMobileToggle">
+          <span>展开 / 收起答题卡</span>
+          <strong id="sheetStatMobile">0 / 67</strong>
+        </button>
+        <div class="sheet-body">
+          <div class="sheet-head">
+            <span>答题卡（点击直达）</span>
+            <span id="sheetStat" style="color:var(--ink-3);font-weight:600;">0 / 67</span>
+          </div>
+          <div class="sheet-bar-track"><div class="sheet-bar-fill" id="sheetBarFill"></div></div>
+          <div class="sheet-grid" id="sheetGrid"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TAB 2: Short Answers -->
+  <section class="tab-panel" id="tab-sa">
+    <div class="info-strip">
+      <p><strong>第二大题（简答）同样出原题库！</strong>默认已优先过滤出 <strong>高优必背</strong>（第 1 章地基 + 13 圈重点）；点题干展开关键词与完整答案。</p>
+      <span style="font-size:12px;color:var(--ink-3);">进度自动存本地</span>
+    </div>
+    <div class="toolbar">
+      <div class="btn-group" id="saFilters">
+        <button class="btn active" data-saf="hot">高优必背</button>
+        <button class="btn" data-saf="all">全部 44 题</button>
+        <button class="btn" data-saf="todo">只看未背</button>
+        <button class="btn" data-saf="1">1章</button>
+        <button class="btn" data-saf="2">2章</button>
+        <button class="btn" data-saf="3">3章</button>
+        <button class="btn" data-saf="4">4章</button>
+        <button class="btn" data-saf="5">5章</button>
+        <button class="btn" data-saf="6">6章</button>
+        <button class="btn" data-saf="7">7章</button>
+        <button class="btn" data-saf="8">8章</button>
+      </div>
+      <div class="btn-group">
+        <input class="search-input" id="saSearch" type="text" placeholder="搜关键词（如：代理 / 原则 / 观察者）" />
+        <button class="btn" id="saExpandAllBtn">全部展开</button>
+      </div>
+    </div>
+    <div class="sa-list" id="saList"></div>
+  </section>
+
+  <!-- TAB 3: 13 Patterns Visual Recognition -->
+  <section class="tab-panel" id="tab-p3">
+    <div class="info-strip">
+      <p><strong>第三大题（15 分，13 选 1，不考手画图与代码！）：</strong>题给类图，答 <strong>① 模式名 ② 定义 ③ 特点 ④ 应用场景</strong>（含易漏的 <strong>5.1 装饰</strong>）。</p>
+      <button class="btn btn-primary" id="blindModeBtn">开启盲测认图</button>
+    </div>
+    <div class="toolbar">
+      <div class="btn-group" id="p3CatFilters">
+        <button class="btn active" data-pcat="all">全部 13 模式</button>
+        <button class="btn" data-pcat="创建型">创建型(3)</button>
+        <button class="btn" data-pcat="结构型">结构型(5)</button>
+        <button class="btn" data-pcat="行为型">行为型(5)</button>
+      </div>
+      <span style="font-size:12px;color:var(--ink-3);">开启盲测后只看黑底 UML 图先猜再点「揭晓」</span>
+    </div>
+    <div class="pattern-grid" id="patternGrid"></div>
+  </section>
+
+  <!-- TAB 4: Part 4 Code Analysis & Print Templates -->
+  <section class="tab-panel" id="tab-p4">
+    <div class="info-strip">
+      <p><strong>第四大题（15 分，13 选 1）：</strong>基本代码必看，<strong>实现只考文字输出 <code>System.out.println(...)</code></strong>；输出图、配置文件与模式扩展不考！</p>
+      <div class="btn-group">
+        <button class="btn btn-amber" id="p4MaskToggleBtn" style="display:none;">开启挖空自测</button>
+        <button class="btn" id="p4RevealAllBlanksBtn" style="display:none;">显示全部空</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="btn-group">
+        <button class="btn active" id="p4SubAnalyzeBtn">题库读码原题 (11 题)</button>
+        <button class="btn" id="p4SubTemplatesBtn">13 套最简 Print 模板</button>
+      </div>
+      <span style="font-size:12px;color:var(--ink-3);">考法二选一：按备注补全 print 代码，或看代码写模式与输出</span>
+    </div>
+    <div id="p4AnalyzeWrap"></div>
+    <div id="p4TemplatesWrap" style="display:none;"></div>
+  </section>
+</main>
+
+<!-- Dual-Tab Reference Modal -->
+<div class="modal-backdrop" id="cheatModal" role="dialog" aria-modal="true" aria-label="考前速查宝典">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-tabs">
+        <button type="button" class="btn active" id="mTab10Btn">其余 10 模式秒选暗号</button>
+        <button type="button" class="btn" id="mTabBaseBtn">UML 6 箭头 &amp; 7 大原则</button>
+      </div>
+      <button type="button" class="modal-close" id="closeCheatBtn" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body" id="cheatModalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var STORAGE_KEY = "dp_final_bank_20261207_v1";
+  var THEME_KEY = "dp_final_theme_v1";
+
+  var CHEAT_10 = [
+    { name: "1. 单例（创建型）", desc: "全班只有 1 个班长", cue: "唯一实例 / 全局访问点 / 私有构造 / 懒汉与饿汉" },
+    { name: "2. 工厂方法（创建型）", desc: "专业小厂：1 厂只造 1 种货", cue: "定义创建对象接口，让子类决定实例化哪一个类（单一产品等级）" },
+    { name: "3. 桥接（结构型）", desc: "品牌 × 颜色 拆成双维度组合", cue: "将抽象部分与实现部分分离，使它们都可以独立变化" },
+    { name: "4. 外观（结构型）", desc: "医院导诊台 / 一键开机", cue: "为子系统一组接口提供一致高层界面 / 迪米特法则典型应用" },
+    { name: "5. 模板方法（行为型）", desc: "填空试卷：流程写死细节留子类", cue: "定义一个操作的算法骨架，将某些步骤延迟到子类 / 钩子方法 hook" },
+    { name: "6. 命令（行为型）", desc: "餐厅点菜小票 / 遥控器按键", cue: "将请求封装为对象 / 参数化、排队、日志、撤销(Undo) / 宏命令" },
+    { name: "7. 状态（行为型）", desc: "红绿灯 / 订单状态流转", cue: "内部状态改变时改变行为，对象看起来似乎修改了它的类" },
+    { name: "8. 迭代器（行为型）", desc: "顺序翻页器", cue: "顺序访问聚合对象中各元素，不暴露内部表示（hasNext / next）" },
+    { name: "9. 备忘录（行为型）", desc: "游戏存档 / Ctrl+Z 撤销", cue: "不破坏封装前提下，捕获并保存内部状态，以后恢复到原先状态" },
+    { name: "10. 解释器（行为型）", desc: "公式翻译官（如解析 a+b）", cue: "给定语言、定义文法表示、解释器解释句子 / 语法树" }
+  ];
+
+  var BASE_REF = {
+    uml: [
+      { k: "───▷  实线空心三角", v: "继承（泛化）<code>extends</code>，箭头指向父类（耦合最强，与实现并列）" },
+      { k: "- - ▷  虚线空心三角", v: "实现 <code>implements</code>，箭头指向接口" },
+      { k: "◆───  实心菱形实线", v: "组合（同生共死，整体构造内 new 部分），菱形在整体端" },
+      { k: "◇───  空心菱形实线", v: "聚合（可独立存在，外部构造/setter传入），菱形在整体端" },
+      { k: "───>  实线普通箭头", v: "关联（成员变量长期持有引用）" },
+      { k: "- - >  虚线普通箭头", v: "依赖（耦合最弱：方法参数 / 局部变量 / 临时 new 返回）" }
+    ],
+    principles: [
+      { k: "1. 开闭原则 OCP", v: "对扩展开放，对修改关闭（总纲领，其他 6 条是具体实现）" },
+      { k: "2. 里氏替换 LSP", v: "子类不破坏父类原有功能（经典反例：企鹅继承鸟、正方形继承长方形）" },
+      { k: "3. 依赖倒置 DIP", v: "高层低层都依赖抽象 → 面向接口编程，不要针对实现编程" },
+      { k: "4. 单一职责 SRP", v: "一个类有且仅有一个引起它变化的原因（职责单一）" },
+      { k: "5. 接口隔离 ISP", v: "拆臃肿胖接口为多个小专用接口，不强迫依赖无用方法" },
+      { k: "6. 迪米特 LoD", v: "最少知识原则 → “不要和陌生人说话”（例：明星找经纪人、外观模式）" },
+      { k: "7. 合成复用 CRP", v: "优先使用组合/聚合（黑盒复用），其次才考虑继承（白盒复用）" }
+    ],
+    tricks: [
+      { k: "类模式只有 4 个", v: "口诀 <strong>「工适模解」</strong>：工厂方法、类适配器、模板方法、解释器；其余全是对象模式！" },
+      { k: "简答优缺点保底", v: "通用优点：降低耦合度、提高扩展性（符合开闭原则）；通用缺点：增加类的数量与系统复杂度。" }
+    ]
+  };
+
+  // 67 官方原题单选
+  var MCQS = [
+    { id: "c1-1", ch: 1, q: "1. 以下对开闭原则的描述错误的是（  ）", opts: ["A. 开闭原则与“对可变性的封装原则”没有相似性", "B. 找到一个系统的可变元素，将它封装起来，叫开闭原则", "C. 对修改关闭，是其原则之一", "D. 从抽象层导出一个或多个新的具体类可以改变系统的行为，是其原则之一"], ans: "A", exp: "开闭原则核心就是封装变化、抽象约束，与“对可变性的封装原则”高度一致，A 说“没有相似性”错误。" },
+    { id: "c1-2", ch: 1, q: "2. 常用的基本设计模式可分为（  ）", opts: ["A. 创建型、结构型和行为型", "B. 对象型、结构型和行为型", "C. 过程型、结构型和行为型", "D. 抽象型、接口型和实现型"], ans: "A", exp: "按目的分为创建型(5)、结构型(7)、行为型(11)三大类。" },
+    { id: "c1-3", ch: 1, q: "3. 开闭原则的含义是一个软件实体（  ）", opts: ["A. 应当对扩展开放，对修改关闭", "B. 应当对修改开放，对扩展关闭", "C. 应当对继承开放，对修改关闭", "D. 以上都不对"], ans: "A", exp: "开闭原则（OCP）最核心口诀：对扩展开放，对修改关闭。" },
+    { id: "c1-4", ch: 1, q: "4. 要依赖于抽象，不要依赖于具体，即面向接口编程，不要针对实现编程，是（  ）的表述。", opts: ["A. 开闭原则", "B. 接口隔离原则", "C. 里氏替换原则", "D. 依赖倒置原则"], ans: "D", exp: "依赖倒置原则（DIP）：高层低层都依赖抽象，针对接口编程。" },
+    { id: "c1-5", ch: 1, q: "5. “不要和陌生人说话”是（  ）原则的通俗表述。", opts: ["A. 接口隔离", "B. 里氏替换", "C. 依赖倒置", "D. 迪米特"], ans: "D", exp: "迪米特法则（最少知识原则）：只与直接朋友通信，不和陌生人说话。" },
+    { id: "c1-6", ch: 1, q: "6. 依据设计模式思想，程序开发中应优先使用的是（  ）关系实现复用。", opts: ["A. 组合", "B. 继承", "C. 创建", "D. 以上都不对"], ans: "A", exp: "合成复用原则：优先使用组合/聚合（黑盒复用），其次才考虑继承。" },
+    { id: "c1-7", ch: 1, q: "7. 设计模式的两大主题是（  ）", opts: ["A. 系统的维护与开发", "B. 对象组合与类的继承", "C. 系统架构与系统开发", "D. 系统复用与系统扩展"], ans: "D", exp: "设计模式两大主题：系统复用与系统扩展。" },
+    { id: "c1-8", ch: 1, q: "8. 对违反里氏替换原则的两个类，可以采用的候选解决方案错误的是（  ）", opts: ["A. 创建一个新的抽象类C，作为两个具体类的超类，将A和B共同的行为移动到C中，从而解决A和B行为不完全一致的问题", "B. 将B到A的继承关系改成组合关系", "C. 区分是“is-a”还是“has-a”。如果是“is-a”，可以使用继承关系，如果是“has-a”应该改成组合关系", "D. 以上方案错误"], ans: "D", exp: "A、B、C 都是解决违反里氏替换原则的正确手段，因此“错误的是”选 D。" },
+    { id: "c1-9", ch: 1, q: "9. 对象组合的优点表述不当的是（  ）", opts: ["A. 容器类仅能通过被包含对象的接口来对其进行访问", "B. “黑盒”复用，封装性好，因为被包含对象的内部细节对外是不可见", "C. 通过获取指向其它的具有相同类型的对象引用，可以在运行期间动态地定义（对象的）组合", "D. 造成极其严重的依赖关系"], ans: "D", exp: "对象组合是松耦合黑盒复用，不会造成严重依赖（高耦合是继承的缺点）。" },
+    { id: "c1-10", ch: 1, q: "10. 对依赖倒置的表述错误的是（  ）", opts: ["A. 依赖于抽象而不依赖于具体，也就是面向接口编程", "B. 依赖倒置的接口并非语法意义上的接口，而是一个类对其它对象进行调用时所知道的方法集合", "C. 从选项B的角度论述，一个对象可以有多个接口", "D. 实现了同一接口的对象，可以在运行期间，顺利地进行替换，而且不必知道所使用的对象是哪个实现类的实例", "E. 此题没有正确答案"], ans: "E", exp: "题库原题坑！A、B、C、D 全部表述正确，所以“错误的是”选 E（此题没有正确答案）。" },
+    { id: "c1-11", ch: 1, q: "11. 下列属于面向对象基本原则的是（  ）", opts: ["A. 继承", "B. 封装", "C. 里氏替换", "D. 都不是"], ans: "C", exp: "继承、封装是面向对象基本特征；里氏替换是 7 大设计原则之一。" },
+    { id: "c1-12", ch: 1, q: "12. 设计模式的原理（  ）", opts: ["A. 面对实现编程", "B. 面向对象编程", "C. 面向接口编程", "D. 面向组合编程"], ans: "C", exp: "核心原理：面向接口编程（而不是面向实现编程）。" },
+    { id: "c1-13", ch: 1, q: "13. 设计模式一般用来解决（  ）", opts: ["A. 同一问题的不同表相", "B. 不同问题的同一表相", "C. 不同问题的不同表相", "D. 以上都不是"], ans: "A", exp: "必背原话：设计模式解决“同一问题的不同表相”。" },
+
+    { id: "c2-1", ch: 2, q: "1. 以下关于创建型模式说法正确的是（  ）", opts: ["A. 创建型模式关注的是对象的创建", "B. 创建型模式关注的是功能的实现", "C. 创建型模式关注的是组织类和对象的常用方法", "D. 创建型模式关注的是对象间的协作"], ans: "A", exp: "创建型关注对象创建；C 是结构型，D 是行为型。" },
+    { id: "c2-2", ch: 2, q: "2. 当创建一个具体的对象而又不希望指定具体的类时，可以使用（  ）模式。", opts: ["A. 结构型", "B. 创建型", "C. 行为型", "D. 以上都可以"], ans: "B", exp: "将对象的创建与使用分离，无需指定具体类 → 创建型模式。" },
+    { id: "c2-3", ch: 2, q: "3. 以下不属于创建型模式的是（  ）", opts: ["A. 代理（Proxy）", "B. 建造者（Builder）", "C. 原型（Prototype）", "D. 单例（Singleton）"], ans: "A", exp: "代理属于结构型模式。" },
+    { id: "c2-4", ch: 2, q: "4. 以下用来描述原型（Prototype）的是（  ）", opts: ["A. 允许一个对象在其内部状态改变时改变它的行为，对象看起来似乎修改了它的类", "B. 表示一个作用于某对象结构中的各元素的操作，它使你可以在不改变各元素的类的前提下定义作用于这些元素的新操作", "C. 定义对象间的一种一对多的依赖关系，当一个对象的状态发生改变时，所有依赖于它的对象都得到通知并被自动更新", "D. 用一个实例指定创建对象的种类，并通过复制该实例来创建新的对象"], ans: "D", exp: "抓关键词“复制该实例”→ 原型模式（A状态、B访问者、C观察者）。" },
+    { id: "c2-5", ch: 2, q: "5. 关于模式适用性，以下（  ）适合使用单例（Singleton）模式。", opts: ["A. 当一个类不知道它所必须创建的对象属于什么类的时候", "B. 当一个类的实例只能是几个不同状态组合中的一种时", "C. 当某个类只能生成一个实例，该类提供了一个全局访问点供外部获取该实例时", "D. 当一个类希望由它的子类来指定它所创建的对象的时候"], ans: "C", exp: "抓关键词“只能生成一个实例 + 全局访问点”。" },
+    { id: "c2-6", ch: 2, q: "6. 以下（  ）用来描述单例（Singleton）。", opts: ["A. 将一个类的接口转换成客户希望的另外一个接口，该模式使得原本由于接口不兼容而不能一起工作的那些类可以一起工作", "B. 保证一个类仅有有限个实例，它们对外提供一个访问它的全局访问点", "C. 定义一系列的算法，把它们一个个封装起来，并且使它们可相互替换，本模式使得算法可独立于使用它的客户而变化", "D. 用一个中介对象来封装一系列的对象交互"], ans: "B", exp: "A适配器、C策略、D中介者；B对应单例（含有限多例扩展）的全局访问点表述。" },
+    { id: "c2-7", ch: 2, q: "7. 关于模式适用性，以下（  ）不适合使用原型（Prototype）模式。", opts: ["A. 当要实例化的类是在运行时刻指定。例如，通过动态装载", "B. 要求描述多个类或对象之间怎样相互协作共同完成某项任务时", "C. 要求该模式属于创建型模式时", "D. 当一个类的实例只能是几个实例中的一种时"], ans: "B", exp: "B 是“行为型模式”的职责，不是原型（创建型）的用途。" },
+
+    { id: "c3-1", ch: 3, q: "1. 以下（  ）用来描述建造者（Builder）模式。", opts: ["A. 定义一个用于创建对象的接口，让子类决定实例化哪一个类", "B. 将一个复杂对象的构建与它的表示分离，使得同样的构建过程可以创建不同的表示", "C. 保证一个类仅有一个实例，并提供一个访问它的全局访问点", "D. 运用共享技术有效地支持大量细粒度的对象"], ans: "B", exp: "抓关键词“复杂对象的构建与它的表示分离”。" },
+    { id: "c3-2", ch: 3, q: "2. 以下（  ）用来描述抽象工厂（Abstract Factory）模式。", opts: ["A. 提供一个创建一系列相关或相互依赖对象的接口，而无须指定它们具体的类", "B. 定义一个用于创建对象的接口，让子类决定实例化哪一个类", "C. 将一个类的接口转换成客户希望的另外一个接口", "D. 表示一个作用于某对象结构中的各元素的操作"], ans: "A", exp: "抓关键词“一系列相关或相互依赖对象（产品族）”。" },
+    { id: "c3-3", ch: 3, q: "3. 以下（  ）用来描述工厂方法（Factory Method）模式。", opts: ["A. 提供一个创建一系列相关或相互依赖对象的接口，而无须指定它们具体的类", "B. 表示一个作用于某对象结构中的各元素的操作", "C. 定义一个用于创建对象的接口，让子类决定实例化哪一个类。该模式使一个类的实例化延迟到其子类", "D. 定义一系列的算法，把它们一个个封装起来，并且使它们可相互替换"], ans: "C", exp: "抓关键词“让子类决定实例化哪一个类 / 延迟到子类”。" },
+    { id: "c3-4", ch: 3, q: "4. 建造者的退化模式是通过省略（  ）角色完成退化的。", opts: ["A. 抽象产品", "B. 产品", "C. 指挥者", "D. 使用者"], ans: "C", exp: "必记原题：建造者退化模式省略“指挥者（Director）”。" },
+    { id: "c3-5", ch: 3, q: "5. 关于模式适用性，（  ）不适合使用抽象工厂（Abstract Factory）模式。", opts: ["A. 一个系统要独立于它的产品的创建、组合和表示时", "B. 一个系统要由多个产品系列中的一个来配置时", "C. 当要强调一系列相关的产品对象的设计以便进行联合使用时", "D. 当一个类希望由它的子类来指定它所创建的对象的时候"], ans: "D", exp: "D 是工厂方法模式（由子类指定创建对象）的适用性。" },
+    { id: "c3-6", ch: 3, q: "6. 关于模式适用性，（  ）适合使用工厂方法（Factory Method）模式。", opts: ["A. 当一个类只能生成一个实例的时候", "B. 当一个类的对象通过对其进行复制而克隆出多个与其类似的新对象的时候", "C. 当用户只想显示产品类库的接口而不是实现时", "D. 当类将创建对象的职责委托给多个帮助子类中的某一个，并且用户希望将哪一个帮助子类是代理者这一信息局部化的时候"], ans: "C", exp: "⚠️ 重点背原题库标准答案！题库标答为 C，考试按题库标答记 C！" },
+    { id: "c3-7", ch: 3, q: "7. 关于模式适用性，（  ）可以使用建造者（Builder）模式。", opts: ["A. 当类只能有一个实例而且客户可以从一个众所周知的访问点访问它时", "B. 当创建复杂对象的算法应该独立于该对象的组成部分以及它们的装配方式时", "C. 当构造过程必须允许被构造的对象有不同的表示时", "D. 一个对象的行为取决于它的状态，并且它必须在运行时刻根据状态改变它的行为"], ans: "B", exp: "题库标答为 B（抓关键词“创建复杂对象的算法独立于组成部分及装配方式”）。" },
+    { id: "c3-8", ch: 3, q: "8. 关于模式适用性，（  ）适合使用建造者（Builder）模式。", opts: ["A. 将一个复杂对象分解成多个相对简单的部分，然后根据不同需要分别创建它们", "B. 一次性实现一个算法的不变的部分，并将可变的行为留给子类来实现", "C. 为某对象提供一种代理以控制对该对象的访问", "D. 将抽象与实现分离，使它们可以独立变化"], ans: "A", exp: "复杂对象分解成部件再组装 → 建造者（B模板方法、C代理、D桥接）。" },
+    { id: "c3-9", ch: 3, q: "9. 工厂方法的核心角色是（  ）", opts: ["A. 抽象工厂", "B. 静态方法", "C. 静态工厂", "D. 消费者"], ans: "A", exp: "工厂方法模式的核心是“抽象工厂”角色。" },
+    { id: "c3-10", ch: 3, q: "10. 下列关于简单工厂与工厂方法表述错误的是（  ）", opts: ["A. 两者都满足开闭原则：简单工厂以if…else方式创建对象，增加需求的时候会修改源代码", "B. 简单工厂对具体产品的创建类别和创建时机的判断是混合在一起的，这点在工厂方法中解决了", "C. 不能形成简单工厂的继承结构", "D. 在工厂方法模式中，对存在继承等级结构的产品树，产品的创建是通过相应等级结构的工厂创建的"], ans: "A", exp: "简单工厂增加产品要改 if-else，违背开闭原则，所以 A 说“两者都满足”错误。" },
+
+    { id: "c4-1", ch: 4, q: "1. 用来描述适配器（Adapter）的意图是（  ）", opts: ["A. 将一个类的接口转换成客户希望的另外一个接口，本模式使原本由于接口不兼容而不能一起工作的那些类可以一起工作", "B. 定义一个用于创建对象的接口，让子类决定实例化哪一个类", "C. 表示一个作用于某对象结构中的各元素的操作，它使用户可以在不改变各元素的类的前提下定义作用于这些元素的新操作", "D. 将一个请求封装为一个对象，从而使用户可用不同的请求对客户进行参数化"], ans: "A", exp: "抓关键词“接口转换、接口不兼容”。" },
+    { id: "c4-2", ch: 4, q: "2. 对象适配器模式是（  ）原则的典型应用。", opts: ["A. 合成聚合复用原则", "B. 里氏替换原则", "C. 依赖倒置原则", "D. 迪米特法则"], ans: "A", exp: "对象适配器用组合/聚合代替继承，典型体现合成复用原则。" },
+    { id: "c4-3", ch: 4, q: "3. 关于模式适用性，（  ）不适合使用桥接（Bridge）模式。", opts: ["A. 类的抽象以及它的实现都应该可以通过生成子类的方法加以扩充", "B. 用户不希望在抽象和它的实现部分之间有一个固定的绑定关系", "C. 对一个抽象的实现部分的修改应对客户不产生影响，即客户的代码不必重新编译", "D. 客户程序与抽象类的实现部分之间存在着很大的依赖性"], ans: "D", exp: "桥接是为了解耦抽象与实现，D 说“存在很大依赖性”不适合。" },
+    { id: "c4-4", ch: 4, q: "4. 以下用来描述桥接（Bridge）的意图是（  ）", opts: ["A. 提供一个创建一系列相关或相互依赖对象的接口，而无须指定它们具体的类", "B. 将抽象部分与它的实现部分分离，使它们都可以独立变化", "C. 将一个复杂对象的构建与它的表示分离，使得同样的构建过程可以创建不同的表示", "D. 动态地给一个对象添加一些额外的职责"], ans: "B", exp: "抓关键词“抽象部分与实现部分分离，独立变化”。" },
+    { id: "c4-5", ch: 4, q: "5. 关于模式适用性，以下情况不适合使用代理（Proxy）模式的是（  ）。", opts: ["A. 用户想使用一个已经存在的类，而它的接口不符合用户的需求", "B. 根据需要创建开销很大的对象", "C. 在需要用比较通用和复杂的对象指针代替简单的指针的时候", "D. 取代了简单的指针，它在访问对象时执行一些附加操作"], ans: "A", exp: "A 说的是“接口不符合需求”→ 那是适配器模式，不是代理模式！" },
+    { id: "c4-6", ch: 4, q: "6. 以下意图用来描述代理（Proxy）的是（  ）", opts: ["A. 用原型实例指定创建对象的种类，并且通过复制这些原型创建新的对象", "B. 运用共享技术有效地支持大量细粒度的对象", "C. 为其它对象提供一种代理以控制对这个对象的访问", "D. 将一个复杂对象的构建与它的表示分离，使得同样的构建过程可以创建不同的表示"], ans: "C", exp: "抓关键词“提供代理以控制对对象的访问”。" },
+    { id: "c4-7", ch: 4, q: "7. 关于模式适用性，不适合使用适配器（Adapter）模式的是（  ）", opts: ["A. 用户想使用一个已经存在的类，而它的接口不符合用户的需求", "B. 用户想创建一个可以复用的类，该类可以与其它不相关的类或不可预见的类协同工作", "C. 用户想使用一些已经存在的子类，但是不可能对每一个都进行子类化以匹配它们的接口，对象适配器可以适配它的父类接口", "D. 如果删除对象的外部状态，那么可以用相对较少的共享对象取代很多组对象"], ans: "D", exp: "D 提到“外部状态、共享对象”→ 那是享元模式！" },
+
+    { id: "c5-1", ch: 5, q: "1. 以下不属于结构型模式的是（  ）", opts: ["A. 组合（Composite）", "B. 适配器（Adapter）", "C. 享元（Flyweight）", "D. 单例（Singleton）"], ans: "D", exp: "单例属于创建型模式。" },
+    { id: "c5-2", ch: 5, q: "2. 关于模式适用性，以下（  ）不适合使用享元（Flyweight）模式。", opts: ["A. 一个应用程序使用了大量的对象", "B. 完全由于使用大量的对象，造成很大的存储开销", "C. 对象的大多数状态都可变为外部状态", "D. 用户想使用一个已经存在的类，而它的接口不符合用户的需求"], ans: "D", exp: "D 是适配器模式的适用性。" },
+    { id: "c5-3", ch: 5, q: "3. 关于模式适用性，以下（  ）适合使用组合（Composite）模式。", opts: ["A. 用户想使用一个已经存在的类，而它的接口不符合用户的需求", "B. 用户想表示对象的部分-整体层次结构", "C. 当一个类的实例只能有几个不同状态组合中的一种时", "D. 一个对象的行为取决于它的状态，并且它必须在运行时刻根据状态改变它的行为"], ans: "B", exp: "抓关键词“部分-整体层次结构”。" },
+    { id: "c5-4", ch: 5, q: "4. 以下意图（  ）是用来描述组合（Composite）。", opts: ["A. 为其它对象提供一种代理以控制对这个对象的访问", "B. 运用共享技术有效地支持大量细粒度的对象", "C. 将对象组合成树形结构以表示“部分-整体”的层次结构", "D. 将一个复杂对象的构建与它的表示分离，使得同样的构建过程可以创建不同的表示"], ans: "C", exp: "抓关键词“树形结构、部分-整体”。" },
+    { id: "c5-5", ch: 5, q: "5. 如果有一个2MB的文本(英文字母)，为了对其中的字母进行分类和计数，若为文本中的每个字母都定义一个对象显然不合实际，对于该问题最好可使用的模式是（  ）", opts: ["A. 装饰（Decorator）模式", "B. 享元（Flyweight）模式", "C. 组合（Composite）模式", "D. 命令（Command）模式"], ans: "B", exp: "大量细粒度重复对象（26个字母复用）→ 享元模式！" },
+    { id: "c5-6", ch: 5, q: "6. 关于模式适用性，以下（  ）不适合使用装饰（Decorator）模式。", opts: ["A. 在不影响其它对象的情况下，以动态、透明的方式给单个对象添加职责", "B. 处理那些可以撤销的职责，或者扩充功能的类", "C. 客户程序与抽象类的实现部分之间存在着很大的依赖性", "D. 当不能采用生成子类的方法进行扩充时"], ans: "C", exp: "和第4章第3题一样，C 说“存在很大依赖性”是不适合的干扰项。" },
+    { id: "c5-7", ch: 5, q: "7. 以下意图（  ）可用来描述装饰（Decorator）。", opts: ["A. 运用共享技术有效地支持大量细粒度的对象", "B. 用原型实例指定创建对象的种类，并且通过复制这些原型创建新的对象", "C. 将抽象部分与它的实现部分分离，使它们都可以独立变化", "D. 动态地给一个对象添加一些额外的职责"], ans: "D", exp: "抓关键词“动态地添加额外职责”。" },
+    { id: "c5-8", ch: 5, q: "8. 以下意图（  ）可用来描述外观（Facade）。", opts: ["A. 为子系统中的一组接口提供一个一致的界面，本模式定义了一个高层接口，这个接口使得这一子系统更加容易使用", "B. 定义一个用于创建对象的接口，让子类决定实例化哪一个类", "C. 保证一个类仅有一个实例，并提供一个访问它的全局访问点", "D. 在不破坏封装性的前提下，捕获一个对象的内部状态，并在该对象之外保存这个状态"], ans: "A", exp: "抓关键词“子系统一组接口 → 一致高层界面”。" },
+    { id: "c5-9", ch: 5, q: "9. 以下意图（  ）可用来描述享元（Flyweight）。", opts: ["A. 将抽象部分与它的实现部分分离，使它们都可以独立变化", "B. 运用共享技术有效地支持大量细粒度的对象", "C. 动态地给一个对象添加一些额外的职责", "D. 用原型实例指定创建对象的种类，并且通过复制这些原型创建新的对象"], ans: "B", exp: "抓关键词“共享技术、大量细粒度对象”。" },
+
+    { id: "c6-1", ch: 6, q: "1. 以下意图（  ）可用来描述命令（Command）。", opts: ["A. 将一个请求封装为一个对象，从而使用户可用不同的请求对客户进行参数化；对请求排队或记录请求日志，以及支持可撤销的操作", "B. 定义一系列的算法，把它们一个个封装起来，并且使它们可相互替换", "C. 为其它对象提供一种代理以控制对这个对象的访问", "D. 保证一个类仅有一个实例，并提供一个访问它的全局访问点"], ans: "A", exp: "抓关键词“将请求封装为对象、排队/日志/撤销”。" },
+    { id: "c6-2", ch: 6, q: "2. 以下不属于行为型模式的是（  ）", opts: ["A. 命令（Command）", "B. 策略（Strategy）", "C. 备忘录（Memento）", "D. 桥接（Bridge）"], ans: "D", exp: "桥接属于结构型模式。" },
+    { id: "c6-3", ch: 6, q: "3. 关于模式适用性，以下（  ）不适合使用命令（Command）模式。", opts: ["A. 抽象出待执行的动作以参数化某对象，使用过程语言中的回调（callback）函数表达这种参数化机制", "B. Java语言中的AWT的事件处理", "C. 在需要用比较通用和复杂的对象指针代替简单的指针的时候", "D. 一个系统需要支持交易（Transaction），一个交易结构封装了一组数据更新命令"], ans: "C", exp: "C 说“复杂对象指针代替简单指针”是代理模式（智能引用代理）的适用性！" },
+    { id: "c6-4", ch: 6, q: "4. 下列模式中，属于行为模式的是（  ）", opts: ["A. 工厂模式", "B. 观察者", "C. 适配器", "D. 以上都是"], ans: "B", exp: "工厂=创建型，适配器=结构型，观察者=行为型。" },
+    { id: "c6-5", ch: 6, q: "5. 以下意图（  ）可用来描述模板方法（Template Method）。", opts: ["A. 定义一个操作中的算法的骨架，而将一些步骤延迟到子类中", "B. 为其它对象提供一种代理以控制对这个对象的访问", "C. 将抽象部分与它的实现部分分离，使它们都可以独立变化", "D. 使多个对象都有机会处理请求，从而避免请求的发送者和接收者之间的耦合关系"], ans: "A", exp: "抓关键词“算法骨架 + 延迟到子类”。" },
+    { id: "c6-6", ch: 6, q: "6. 行为类模式使用在类和对象间分派（  ）", opts: ["A. 接口", "B. 职责", "C. 对象组合", "D. 委托"], ans: "B", exp: "行为模式核心就是使用继承/组合在类或对象间分派“职责”。" },
+    { id: "c6-7", ch: 6, q: "7. 以下意图（  ）可用来描述策略（Strategy）。", opts: ["A. 将抽象部分与它的实现部分分离，使它们都可以独立变化", "B. 将一个复杂对象的构建与它的表示分离，使得同样的构建过程可以创建不同的表示", "C. 定义一个操作中的算法的骨架，而将一些步骤延迟到子类中", "D. 定义一系列的算法，把它们一个个封装起来，并且使它们可相互替换"], ans: "D", exp: "抓关键词“一系列算法封装、相互替换”。" },
+    { id: "c6-8", ch: 6, q: "8. 关于模式适用性，以下（  ）不适合使用策略（Strategy）模式。", opts: ["A. 当一个对象必须通知其它对象，而它又不能假定其它对象是谁。换言之，用户不希望这些对象是紧密耦合的", "B. 许多相关的类仅仅是行为有异，“策略”提供了一种用多个行为中的一个行为来配置一个类的方法", "C. 需要使用一个算法的不同变体", "D. 算法使用客户不应该知道的数据，可使用策略模式以避免暴露复杂的与算法相关的数据结构"], ans: "A", exp: "A 说“一个对象必须通知其他对象”→ 那是观察者模式！" },
+    { id: "c6-9", ch: 6, q: "9. 关于模式适用性，以下（  ）不适合使用模板方法（Template Method）模式。", opts: ["A. 一次性实现一个算法的不变的部分，并将可变的行为留给子类来实现", "B. 当对一个对象的改变需要同时改变其它对象，而不知道具体有多少对象有待改变", "C. 各子类中公共的行为应被提取出来并集中到一个公共父类中以避免代码重复", "D. 控制子类扩展。模板方法只在特定点调用“hook”操作"], ans: "B", exp: "B 说“一个对象改变同时改变其他对象”→ 那是观察者模式！" },
+
+    { id: "c7-1", ch: 7, q: "1. 关于模式适用性，（  ）不适合使用职责链（Chain of Responsibility）模式。", opts: ["A. 有多个对象可以处理一个请求，哪个对象处理该请求由运行时刻自动确定", "B. 在需要用比较通用和复杂的对象指针代替简单的指针的时候", "C. 用户想在不明确指定接收者的情况下，向多个对象中的一个提交一个请求", "D. 可处理一个请求的对象集合应被动态指定"], ans: "B", exp: "又是 B！“通用复杂对象指针代替简单指针”是代理模式！" },
+    { id: "c7-2", ch: 7, q: "2. Java的异常处理机制可理解为（  ）行为模式。", opts: ["A. 观察者（Observer）模式", "B. 迭代器（Iterator）模式", "C. 职责链（Chain of Responsibility）模式", "D. 策略（Strategy）模式"], ans: "C", exp: "异常沿调用栈一层层向上抛给能 catch 它的处理者 → 职责链模式！" },
+    { id: "c7-3", ch: 7, q: "3. 以下意图（  ）可用来描述中介者（Mediator）。", opts: ["A. 提供一种方法顺序访问一个聚合对象中各个元素，而又不需暴露该对象的内部表示", "B. 将抽象部分与它的实现部分分离，使它们都可以独立变化", "C. 定义一个用于创建对象的接口，让子类决定实例化哪一个类", "D. 用一个中介对象来封装一系列的对象交互"], ans: "D", exp: "抓关键词“中介对象封装一系列对象交互”。" },
+    { id: "c7-4", ch: 7, q: "4. 以下意图（  ）可用来描述职责链（Chain of Responsibility）。", opts: ["A. 为子系统中的一组接口提供一个一致的界面", "B. 提供一种方法顺序访问一个聚合对象中各个元素", "C. 在不破坏封装性的前提下，捕获一个对象的内部状态，并在该对象之外保存这个状态", "D. 使多个对象都有机会处理请求，从而避免请求的发送者和接收者之间的耦合关系"], ans: "D", exp: "抓关键词“多个对象都有机会处理请求、避免发送者与接收者耦合”。" },
+    { id: "c7-5", ch: 7, q: "5. 以下意图（  ）可用来描述观察者（Observer）。", opts: ["A. 将抽象部分与它的实现部分分离，使它们都可以独立变化", "B. 定义对象间的一种一对多的依赖关系，当一个对象的状态发生改变时，所有依赖于它的对象都得到通知并被自动更新", "C. 用原型实例指定创建对象的种类，并且通过复制这些原型创建新的对象", "D. 使多个对象都有机会处理请求，从而避免请求的发送者和接收者之间的耦合关系"], ans: "B", exp: "抓关键词“一对多依赖、状态改变通知更新”。" },
+    { id: "c7-6", ch: 7, q: "6. 以下意图（  ）可用来描述状态（State）。", opts: ["A. 使多个对象都有机会处理请求，从而避免请求的发送者和接收者之间的耦合关系", "B. 提供一种方法顺序访问一个聚合对象中各个元素", "C. 允许一个对象在其内部状态改变时改变它的行为，对象看起来似乎修改了它的类", "D. 在不破坏封装性的前提下，捕获一个对象的内部状态，并在该对象之外保存这个状态"], ans: "C", exp: "抓关键词“内部状态改变时改变行为，似乎修改了类”。" },
+    { id: "c7-7", ch: 7, q: "7. 关于模式适用性，以下（  ）不适合使用观察者（Observer）模式。", opts: ["A. 当一个抽象模型有两个方面，其中一个方面依赖于另一方面", "B. 当一个对象的状态发生改变时，所有依赖于它的对象都得到通知并被自动更新", "C. 当一个对象必须通知其它对象，而它又不能假定其它对象是谁", "D. 在不影响其它对象的情况下，以动态、透明的方式给单个对象添加职责"], ans: "D", exp: "D 说“动态透明地给单个对象添加职责”→ 那是装饰模式！" },
+    { id: "c7-8", ch: 7, q: "8. 在观察者模式中，表述错误的是（  ）", opts: ["A. 观察者角色的更新是被动的", "B. 被观察者可以通知观察者进行更新", "C. 观察者可以改变被观察者的状态，再由被观察者通知所有观察者依据被观察者的状态进行", "D. 观察者模式是指多个对象间存在一对多的依赖关系"], ans: "C", exp: "观察者是被动的，通常不主动去改变被观察者状态（容易引发循环通知）。" },
+
+    { id: "c8-1", ch: 8, q: "1. 以下意图（  ）可用来描述备忘录（Memento）。", opts: ["A. 保证一个类仅有一个实例，并提供一个访问它的全局访问点", "B. 将一个请求封装为一个对象，从而使用户可用不同的请求对客户进行参数化", "C. 在不破坏封装性的前提下，捕获一个对象的内部状态，并在该对象之外保存这个状态，这样以后就可将该对象恢复到原先保存的状态", "D. 提供一种方法顺序访问一个聚合对象中各个元素，而又不需暴露该对象的内部表示"], ans: "C", exp: "抓关键词“保存内部状态、以后恢复（存档/Ctrl+Z）”。" },
+    { id: "c8-2", ch: 8, q: "2. 以下意图（  ）可用来描述解释器（Interpreter）。", opts: ["A. 将抽象部分与它的实现部分分离，使它们都可以独立变化", "B. 给定一个语言，定义它的文法的一种表示，并定义一个解释器，这个解释器使用该表示来解释语言中的句子", "C. 将一个复杂对象的构建与它的表示分离，使得同样的构建过程可以创建不同的表示", "D. 为其它对象提供一种代理以控制对这个对象的访问"], ans: "B", exp: "抓关键词“语言、文法、解释器解释句子”。" },
+    { id: "c8-3", ch: 8, q: "3. 将访问聚合中各元素的操作分离出来封装成独立类的设计模式是（  ）", opts: ["A. 观察者（Observer）模式", "B. 迭代器（Iterator）模式", "C. 访问者（Visitor）模式", "D. 策略（Strategy）模式"], ans: "C", exp: "抓关键词“操作分离封装成独立类”→ 访问者模式（别和迭代器顺序遍历混了！）。" },
+    { id: "c8-4", ch: 8, q: "4. 以下意图（  ）可用来描述访问者（Visitor）。", opts: ["A. 定义对象间的一种一对多的依赖关系，当一个对象的状态发生改变时，所有依赖于它的对象都得到通知并被自动更新", "B. 表示一组作用于某对象结构中的各元素的操作类", "C. 在不破坏封装性的前提下，捕获一个对象的内部状态，并在该对象之外保存这个状态", "D. 用原型实例指定创建对象的种类，并且通过复制这些原型创建新的对象"], ans: "B", exp: "抓关键词“作用于对象结构中各元素的操作类”。" }
+  ];
+
+  // 44 官方原题简答
+  var SHORT_ANSWERS = [
+    { id: "sa1-1", ch: 1, hot: true, q: "1. 设计模式按类型分为哪三类？简要叙述各类型的含义。", key: "创建型（管理对象创建）、结构型（处理类或对象的组合）、行为型（描述类或对象怎样交互和分配职责）。", ans: "1）创建型设计模式：以灵活的方式创建对象集合，用于管理对象的创建。\n2）结构型设计模式：将已有的代码集成到新的面向对象设计中，用于处理类或对象的组合。\n3）行为型设计模式：用于描述对类或对象怎样交互和怎样分配职责。" },
+    { id: "sa1-2", ch: 1, hot: true, q: "2. 设计模式具有哪些优点？", key: "① 提供通用设计词汇方便沟通；② 复用成功设计；③ 灵活易修改；④ 提高开发效率和软件质量；⑤ 帮助深入理解面向对象思想。", ans: "1）融合专家经验，提供通用设计词汇和语言方便开发人员沟通交流；\n2）方便复用成功的设计和体系结构，避免不可重用的方案；\n3）使设计方案更灵活、易于修改；\n4）提高软件开发效率和质量，节约设计成本；\n5）帮助初学者深入理解面向对象思想与现有类库源码。" },
+    { id: "sa1-3", ch: 1, hot: true, q: "3. 设计模式一般有哪几个基本要素？", key: "核心四大要素必背：模式名称、问题、解决方案、效果。（完整版含：模式名称、问题、目的、解决方案、效果、实例代码、相关设计模式）", ans: "一般包含：模式名称、问题、目的、解决方案、效果、实例代码和相关设计模式。其中最关键的四要素是：模式名称、问题、解决方案和效果。" },
+    { id: "sa1-4", ch: 1, hot: false, q: "4. 学习设计模式有什么意义？", key: "① 提高思维/编程/设计能力；② 程序标准化工程化、提高效率缩短周期；③ 提高代码复用性、可读性、可靠性、灵活性、可维护性。", ans: "1）可以提高程序员的思维能力、编程能力和设计能力；\n2）使程序设计更加标准化、工程化，提高开发效率，缩短开发周期；\n3）使代码可重用性高、可读性强、可靠性高、灵活性好、可维护性强。" },
+    { id: "sa1-5", ch: 1, hot: true, q: "5. UML类图中类之间存在哪几种关系？请根据耦合度从弱到强排列。", key: "6种关系从弱到强：依赖 < 关联 < 聚合 < 组合 < 泛化 = 实现。（泛化与实现耦合度相等且最强！）", ans: "从弱到强排列为：依赖关系 < 关联关系 < 聚合关系 < 组合关系 < 泛化关系 = 实现关系。\n其中泛化（继承）和实现的耦合度相等，它们是最强的。" },
+    { id: "sa1-6", ch: 1, hot: true, q: "6. 面向对象程序设计有哪几种设计原则？各有什么特点？", key: "7大原则：开闭(对扩展开放对修改关闭)、里氏替换(子类不破坏父类性质)、依赖倒置(面向接口编程)、单一职责(一个类只一职责)、接口隔离(拆胖接口)、迪米特(只和直接朋友通信)、合成复用(优先组合聚合少用继承)。", ans: "1）开闭原则（OCP）：对扩展开放，对修改关闭；\n2）里氏替换原则（LSP）：继承必须确保超类性质在子类中仍然成立；\n3）依赖倒置原则（DIP）：面向接口编程，不要面向实现编程；\n4）单一职责原则（SRP）：一个类应有且仅有一个引起它变化的原因；\n5）接口隔离原则（ISP）：将臃肿接口拆分为更小更具体的专用接口；\n6）迪米特法则（LoD）：两个实体无须直接通信时应通过第三方转发；\n7）合成复用原则（CRP）：尽量先用组合/聚合复用，其次才考虑继承。" },
+
+    { id: "sa2-1", ch: 2, hot: true, q: "1. 创建型模式分哪几种？简述每种创建型模式的定义。", key: "5种：单例(唯一实例+全局访问点)、原型(复制现有原型创建新对象)、工厂方法(定义创建接口由子类决定)、抽象工厂(创建产品族接口)、建造者(复杂对象拆部件分步构建)。", ans: "创建型模式共 5 种：\n1）单例模式：某类只能生成一个实例，并提供全局访问点；\n2）原型模式：将一个对象作为原型，通过复制克隆出多个类似新实例；\n3）工厂方法模式：定义创建产品的接口，由子类决定生产什么产品；\n4）抽象工厂模式：提供创建产品族的接口，每个子类可生产一系列相关产品；\n5）建造者模式：将复杂对象分解成多个相对简单的部分，按需创建并构建成复杂对象。" },
+    { id: "sa2-2", ch: 2, hot: false, q: "2. 简述单例设计模式的主要作用，并说明Java线程安全中定义了什么单例。", key: "作用：全系统共享耗时资源对象（如 java.lang.Runtime）；Java 5 起可用枚举（enum）实现线程安全单例。", ans: "主要作用是在整个系统上共享创建较耗资源的对象，整个应用只维护一个实例供所有组件共用（如 java.lang.Runtime）。从 Java 5 开始可以使用枚举（enum）实现线程安全的单例。" },
+    { id: "sa2-3", ch: 2, hot: true, q: "3. 简述单例设计模式的定义、特点与应用场景。", key: "定义：类只有一个实例且自行创建。3特点：唯一实例、自行创建、提供全局访问点。场景：只要求1个对象 / 需共享 / 频繁创建销毁。", ans: "定义：指一个类只有一个实例，且该类能自行创建这个实例的模式。\n特点：1）只有一个实例对象；2）必须由单例类自行创建；3）对外提供全局访问点。\n应用场景：1）只要求生成一个对象时；2）对象需要被共享的场合；3）需频繁实例化又频繁销毁的场合。" },
+    { id: "sa2-4", ch: 2, hot: true, q: "4. 原型模式的应用场景是什么？它有哪些扩展空间？", key: "【13圈重点】场景：① 对象相似仅个别属性不同；② 对象创建麻烦但克隆简单。扩展：带原型管理器（PrototypeManager）的原型模式。", ans: "应用场景：1）对象之间相同或相似，仅个别属性不同时；2）对象创建过程较麻烦，但克隆较简单时。\n扩展空间：可扩展为“带原型管理器的原型模式”，增加 PrototypeManager 类管理多个原型。" },
+
+    { id: "sa3-1", ch: 3, hot: false, q: "1. 使用工厂模式最主要的好处是什么？在哪里使用？", key: "好处：增加创建对象时的封装层次，替换具体实现无需改调用层。场合：常有新对象类型加入、只关心接口不关心实现细节。", ans: "最大好处是增加了创建对象时的封装层次，以后可用更高性能实现替换原始产品类而无需修改调用层。适用于常有新对象类型添加、调用方只关心方法接口不关心实现细节的场合。" },
+    { id: "sa3-2", ch: 3, hot: false, q: "2. 工厂方法模式有哪些主要的优缺点？", key: "优点：只需知道具体工厂名；新增产品符合开闭原则。缺点：每增一个产品都要增具体产品+具体工厂类，复杂度增加。", ans: "优点：1）用户只需知道具体工厂名即可得产品，无需知晓创建细节；2）增加新产品只需加具体产品类和具体工厂类，满足开闭原则。\n缺点：每增加一个产品就要增加一对产品类与工厂类，增加系统复杂度。" },
+    { id: "sa3-3", ch: 3, hot: true, q: "3. 抽象工厂模式与工厂方法模式有哪些不同之处？各自的应用场景是什么？", key: "【13圈高频！】区别：工厂方法只造一类产品（单一等级），抽象工厂造多类相关产品（产品族）。场景：单类产品选工厂方法；多族配套产品选抽象工厂。", ans: "不同之处：工厂方法考虑一类产品的生产（如电视机工厂）；抽象工厂考虑多类相关产品的生产（如电器工厂同时产电视、洗衣机、空调）。\n工厂方法场景：只知工厂名不知具体产品名 / 创建任务由子工厂完成 / 只关心品牌。\n抽象工厂场景：需创建一系列相互关联依赖的产品族 / 系统有多产品族但每次只用其中一族。" },
+    { id: "sa3-4", ch: 3, hot: true, q: "4. 什么是产品族？什么是产品等级？", key: "【13圈高频送分！】产品等级 = 产品的种类（如不同品牌的冰箱）；产品族 = 同一具体工厂生产的位于不同等级的一组产品（如海尔冰箱+海尔空调）。", ans: "产品的种类称为产品等级；而一个具体工厂所生产的、位于不同产品等级的一组相关产品称为一个产品族。" },
+    { id: "sa3-5", ch: 3, hot: true, q: "5. 简述建造者（Builder）模式的定义、特点和应用场景。", key: "【13圈重点】定义：构建与表示分离，同过程创不同表示。优点：建造者独立易扩展、隐藏细节风险；缺点：组成部分必须相同、产品多变时类多。场景：部件复杂变化但建造顺序稳定。", ans: "定义：将复杂对象的构造与表示分离，使同样构建过程可创建不同表示。\n优点：1）各具体建造者相互独立利于扩展；2）客户端不必知晓内部细节，利于控制风险。\n缺点：1）产品组成部分必须相同限制了范围；2）内部变化复杂时会增加很多建造者类。\n场景：1）对象复杂由多部件构成，部件多变但建造顺序稳定；2）构建过程与最终表示独立。" },
+
+    { id: "sa4-1", ch: 4, hot: true, q: "1. 什么是代理模式？什么时候使用代理模式？", key: "【13圈重点】定义：为对象提供代理以控制对其访问（限制/增强/修改）。场景：远程地址隐藏、大对象延迟创建、权限控制、附加处理、性能优化。", ans: "定义：为某对象提供一种代理以控制对该对象的访问，客户端通过代理间接访问目标对象，从而限制、增强或修改其特性。\n应用场景：1）隐藏目标在不同地址空间（远程代理）；2）目标对象创建开销大需延迟加载（虚拟代理）；3）控制不同客户访问权限（保护代理）；4）需附加额外功能处理时。" },
+    { id: "sa4-2", ch: 4, hot: true, q: "2. 代理模式的主要优点和缺点是什么？", key: "【13圈重点】优点：中介与保护目标、扩展功能、降低耦合。缺点：增加代理使请求速度变慢、增加系统复杂度。", ans: "优点：1）在客户端与目标间起中介和保护目标的作用；2）可扩展目标对象功能；3）分离客户端与目标，降低耦合度。\n缺点：1）增加代理对象会导致请求处理速度变慢；2）增加了系统复杂度。" },
+    { id: "sa4-3", ch: 4, hot: true, q: "3. 什么是远程代理、虚拟代理和安全代理？", key: "【13圈重点】远程：隐藏不同地址空间（如网盘虚拟硬盘）；虚拟：替大开销对象先占位延迟加载（如大图缩略图）；安全：控制不同客户访问权限。", ans: "远程代理：隐藏目标对象存在于不同地址空间的事实方便访问（如本地虚拟盘访问远端网盘）。\n虚拟代理：目标对象创建开销很大时先用轻量代理占位（如加载大图前先显小图）。\n安全代理：用于控制不同种类客户对真实对象的访问权限。" },
+    { id: "sa4-4", ch: 4, hot: true, q: "4. 什么是适配器模式？举例说明Java实现适配器模式。", key: "【13圈重点】定义：将一类接口转成客户希望的另一接口，解决接口不兼容。分「类适配器(继承，耦合高)」和「对象适配器(组合/聚合，更常用)」。例：SD/TF读卡器、InputStreamReader。", ans: "定义：将一个类的接口转换成客户希望的另外一个接口，使原本因接口不兼容而不能一起工作的类能一起工作。\n分为类适配器（继承，耦合高）和对象适配器（组合/聚合，推荐）。Java 例子如 InputStreamReader 将字节流适配为字符流，或电源/读卡器适配。" },
+    { id: "sa4-5", ch: 4, hot: true, q: "5. 说明适配器模式的应用场景，并举若干应用实例。", key: "【13圈重点】2大场景：① 老系统有满足功能的类但接口不一致；② 用第三方组件但接口定义不同。实例：电源适配器、读卡器、JDBC 驱动、InputStreamReader。", ans: "应用场景：1）以前开发的系统存在满足新需求的类，但接口与新系统不一致；2）使用第三方组件但接口定义与自己要求不同。\n实例：笔记本电源转接头、TF转SD读卡器、Java IO 中的 InputStreamReader。" },
+    { id: "sa4-6", ch: 4, hot: false, q: "6. 什么是桥接（Bridge）模式？它有什么优缺点？", key: "定义：将抽象与实现分离使之独立变化（组合代替继承）。优点：扩展强、细节透明；缺点：抽象层聚合增加理解设计难度。", ans: "定义：将抽象与实现分离，使它们可以独立变化，用组合关系代替继承降低两维度耦合。\n优点：1）抽象与实现分离，扩展能力强；2）实现细节对客户透明。\n缺点：聚合建立在抽象层，要求针对抽象编程，增加了理解与设计难度。" },
+
+    { id: "sa5-1", ch: 5, hot: true, q: "1. 在Java中找一个应用装饰模式（Decorator Pattern）的实例。", key: "【13圈重点！】Java IO 流！最经典例子：BufferedReader / BufferedWriter 装饰增强 Reader / Writer（加缓冲功能）。", ans: "Java IO 中大量使用装饰模式，最经典例子是 BufferedReader 和 BufferedWriter，它们包装增强了 Reader 和 Writer 对象，以提供带缓冲的高效读写能力。" },
+    { id: "sa5-2", ch: 5, hot: true, q: "2. 什么时候使用装饰模式（Decorator Pattern）？", key: "【13圈重点！】用对象关联替代继承扩展功能；当不能用继承或用继承会导致子类爆炸、不利于维护时，用装饰类动态增加功能且不改原对象（满足开闭原则）。", ans: "装饰模式用于替代继承，用对象关联取代类继承。当不能采用继承扩展或继承不利于扩展维护时，引入装饰类调用原方法并增加新功能，不改变原对象，满足开闭原则。" },
+    { id: "sa5-3", ch: 5, hot: false, q: "3. 简述外观（Facade）模式的定义、特点与应用场景。", key: "定义：为多个复杂子系统提供一致高层接口。优点：降低耦合、屏蔽子系统、简化移植；缺点：加新子系统可能违背开闭。场景：分层入口、复杂子系统统一门面。", ans: "定义：为多个复杂子系统提供一个一致的接口，使子系统更易访问。\n优点：降低子系统与客户端耦合、屏蔽子系统细节、降低编译依赖方便移植。\n缺点：不能很好限制客户直接访问子系统；增新子系统可能改外观类违背开闭原则。\n场景：分层结构每层入口、复杂多子系统对外提供统一简单接口。" },
+    { id: "sa5-4", ch: 5, hot: true, q: "4. 享元工厂（Flyweight Factory）有什么作用？它是工厂模式在享元模式中的应用吗？", key: "【13圈重点！】作用：负责创建和管理享元池（存在则直接返回，不存在才新建放入池中）。是的，它是工厂模式在享元模式中的应用！", ans: "享元工厂负责创建和管理享元角色：当客户请求享元对象时，工厂先检查池中是否存在符合要求的对象，存在则直接返回；不存在则创建新对象并缓存。是的，它是工厂模式在享元模式中的应用。" },
+    { id: "sa5-5", ch: 5, hot: true, q: "5. 简述组合模式的结构，并画出安全组合模式的类图。", key: "【13圈重点！】3角色：抽象构件(Component)、树叶构件(Leaf)、树枝构件(Composite)。分透明式与安全式；安全式将 add/remove/getChild 只放在 Composite 里，且 Composite 聚合 Component。", ans: "组合模式包含：抽象构件（Component）、树叶构件（Leaf）、树枝构件（Composite），分为透明式和安全式两种。\n安全组合模式结构：Component 仅定义 operation()；Leaf 与 Composite 实现/继承 Component；Composite 内部聚合 ArrayList<Component> 并单独声明 add/remove/getChild 管理方法。" },
+
+    { id: "sa6-1", ch: 6, hot: false, q: "1. 简述行为型模式，并介绍一下11种行为型模式的定义。", key: "行为型描述运行时复杂流程控制与类/对象间职责分配。11种：模板、策略、命令、职责链、状态、观察者、中介者、迭代器、访问者、备忘录、解释器。", ans: "行为型模式用于描述程序运行时复杂的流程控制（多个类/对象协作及算法与职责分配）。\n11种：模板方法（骨架+子类填步）、策略（封装可互换算法）、命令（请求封装为对象）、职责链（请求沿链传递）、状态（内部状态变则行为变）、观察者（一对多状态通知）、中介者（中介简化多对象交互）、迭代器（顺序遍历不暴露内部）、访问者（不改元素增新操作）、备忘录（保存与恢复状态）、解释器（定义文法解释句子）。" },
+    { id: "sa6-2", ch: 6, hot: false, q: "2. 简述模板方法模式的主要优缺点和应用实例。", key: "优点：封装不变扩展可变、复用公共代码、符合开闭。缺点：每个实现都需子类导致类膨胀、反向控制增加阅读难度。", ans: "优点：1）封装不变部分，扩展可变部分；2）父类提取公共代码便于复用；3）子类扩展功能符合开闭原则。\n缺点：1）不同实现需建不同子类导致类增多；2）子类结果影响父类形成反向控制，提高阅读难度。\n实例：泡茶/出国留学流程、HttpServlet 的 service/doGet。" },
+    { id: "sa6-3", ch: 6, hot: true, q: "3. 画出策略模式的结构图，并说明其应用场景。", key: "【13圈重点！】结构：Context 聚合 Strategy，多个 ConcreteStrategy 实现 Strategy。场景：动态选算法、消除多重 if-else、隐藏算法细节与数据、多类仅行为不同。", ans: "结构：环境类 Context 聚合抽象策略 Strategy；具体策略 A/B 实现 Strategy。\n应用场景：1）动态在几种算法中选一种；2）消除类中的多重条件分支 if-else；3）隐藏具体算法实现细节与数据结构；4）多个类仅表现行为不同需运行时切换。" },
+    { id: "sa6-4", ch: 6, hot: true, q: "4. 在Java中找一个应用策略模式的实例。", key: "【13圈重点！】题库标准例：java.util.List 接口（ArrayList / LinkedList 不同实现策略），或 Comparator 比较器排序。", ans: "Java.util.List 接口定义了 add、remove、set、indexOf 等策略，其实现类 ArrayList、LinkedList 采用不同算法实现这些策略，用户可按特点选用。（补充：Collections.sort 传入 Comparator 也是经典策略模式）" },
+    { id: "sa6-5", ch: 6, hot: false, q: "5. 命令模式的应用环境是什么？请举出若干应用实例。", key: "场景：解耦调用者与接收者、随机/动态增删命令、组合宏命令、支持撤销(Undo)/恢复(Redo)。实例：遥控器、菜单按钮、餐厅点菜。", ans: "应用场景：1）将请求调用者与接收者解耦；2）需随机请求或常增删命令；3）需执行一组操作（宏命令）；4）支持命令的撤销(Undo)和恢复(Redo)。\n实例：电视遥控器按键、菜单操作、数据库事务。" },
+    { id: "sa6-6", ch: 6, hot: false, q: "6. 命令模式可以扩展为什么模式？请画出其结构图。", key: "与组合模式联合使用，可扩展为「宏命令模式（组合命令模式）」。", ans: "将命令模式与组合模式联合使用，构成宏命令模式（组合命令模式）：CompositeInvoker 实现 AbstractCommand 并聚合多个 AbstractCommand，execute() 遍历执行所有子命令。" },
+
+    { id: "sa7-1", ch: 7, hot: true, q: "1. 什么是职责链模式（Chain of Responsibility）？", key: "【13圈重点！】避免请求发送者与多个处理者耦合，所有处理者记住下一对象引用连成链，请求沿链传递直到有对象处理它为止。", ans: "为了避免请求发送者与多个请求处理者耦合在一起，将所有请求的处理者通过前一对象记住其下一个对象的引用而连成一条链；当有请求发生时，可将请求沿着这条链传递，直到有对象处理它为止。" },
+    { id: "sa7-2", ch: 7, hot: true, q: "2. 简述职责链模式的主要优点和主要缺点。", key: "【13圈重点！】优点：降耦合、增删节点符合开闭、动态调链灵活、简化连接消 if-else、单一职责分担。缺点：不保证一定被处理、链长降性能、建链不当可能循环调用。", ans: "优点：1）降低发送者与接收者耦合；2）易增加新处理类满足开闭原则；3）可动态调整链顺序或增删节点；4）简化对象连接避免大量 if-else；5）责任分担符合单一职责。\n缺点：1）不能保证每个请求一定被处理；2）链过长影响系统性能；3）建链错误可能导致循环调用。" },
+    { id: "sa7-3", ch: 7, hot: false, q: "3. 简述状态模式的应用场景和扩展方向。", key: "场景：对象行为取决于状态且运行时随状态改变；操作含庞大状态分支语句。扩展：引入享元模式形成「共享状态模式」。", ans: "场景：1）对象行为取决于状态且运行时需根据状态改变行为；2）操作中含庞大的与状态相关的条件分支。\n扩展：多环境对象需共享一组状态时引入享元模式，构成“共享状态模式”。" },
+    { id: "sa7-4", ch: 7, hot: true, q: "4. 观察者模式（Observer Pattern）还有哪些其它名称？", key: "【13圈送分！】发布-订阅（Publish/Subscribe）、模型-视图（Model/View）、源-监听器（Source/Listener）、从属者（Dependents）。", ans: "观察者模式又叫做：发布-订阅（Publish/Subscribe）模式、模型-视图（Model/View）模式、源-监听器（Source/Listener）模式或从属者（Dependents）模式。" },
+    { id: "sa7-5", ch: 7, hot: true, q: "5. 用实例说明什么叫观察者模式（Observer Pattern）。", key: "【13圈重点！】目标状态变化自动通知依赖它的多个观察者。例：天气系统变化通知各视图显示、猫叫惊醒主人吓跑老鼠、公众号发文推送给粉丝。", ans: "观察者模式是基于目标对象的状态发生变化，而促使观察者对象作出相应操作的一种行为型模式。例如天气系统中，天气是目标，展示给公众的各类视图是观察者，天气变化时各视图自动同步更新。" },
+    { id: "sa7-6", ch: 7, hot: true, q: "6. 简述中介者模式的结构并画出其结构图。", key: "【13圈重点！】4角色：抽象中介者(Mediator)、具体中介者(ConcreteMediator)、抽象同事类(Colleague)、具体同事类(ConcreteColleague)。Colleague 持有 Mediator，ConcreteMediator 聚合 List<Colleague>。", ans: "包含 4 个角色：抽象中介者（Mediator：register/relay）、具体中介者（ConcreteMediator：维护 List<Colleague>）、抽象同事类（Colleague：持有 #mediator，有 send/receive）、具体同事类（ConcreteColleague）。" },
+
+    { id: "sa8-1", ch: 8, hot: false, q: "1. 简述迭代器模式的结构，并画出其结构图。", key: "4角色：抽象聚合(Aggregate)、具体聚合(ConcreteAggregate)、抽象迭代器(Iterator)、具体迭代器(ConcreteIterator)。", ans: "包含：抽象聚合（Aggregate）、具体聚合（ConcreteAggregate）、抽象迭代器（Iterator：first/next/hasNext）、具体迭代器（ConcreteIterator）。" },
+    { id: "sa8-2", ch: 8, hot: true, q: "2. 说明访问者模式的定义与主要优缺点。", key: "【13圈重中之重！】定义：将作用于数据结构各元素的操作分离封装成独立类，不改结构即可加新操作。优点：加新操作易(符合开闭)、复用好、灵活、单一职责。缺点：加新元素极难(违背开闭)、破坏封装、违背依赖倒置。", ans: "定义：将作用于某种数据结构中的各元素的操作分离出来封装成独立的类，在不改变数据结构的前提下添加作用于元素的新操作。\n优点：1）扩展性好（加新操作方便）；2）复用性好；3）灵活性好（结构与操作解耦）；4）符合单一职责。\n缺点：1）增加新元素类很困难（违背开闭原则）；2）具体元素对访问者公开细节破坏封装；3）依赖具体类违背依赖倒置原则。" },
+    { id: "sa8-3", ch: 8, hot: false, q: "3. 举例说明备忘录模式的应用场景。", key: "① 游戏存档与读档；② Word/PS/IDE 的 Ctrl+Z 撤销；③ 数据库事务回滚。", ans: "1）需要保存与恢复数据的场景，如游戏存档功能；\n2）需要提供可回滚操作的场景，如 Word/PS 的 Ctrl+Z 撤销、数据库事务回滚。" },
+    { id: "sa8-4", ch: 8, hot: false, q: "4. 简述文法、句子和语法树的概念。", key: "文法=描述语言语法结构的形式规则；句子=语言基本单位(终结符构成)；语法树=句子结构的树形推导表示。", ans: "1）文法：描述语言语法结构的形式规则；\n2）句子：语言的基本单位，由终结符构成，能由文法推导；\n3）语法树：句子结构的树型表示，代表句子的推导结果。" },
+    { id: "sa8-5", ch: 8, hot: false, q: "5. 简述如何使用Jep分析器进行表达式的分析。", key: "了解即可：Jep 是 Java 表达式分析器库，导入 jep jar 包即可解析字符串数学公式计算结果。", ans: "Jep（Java expression parser）是 Java 表达式分析器库，将 jep-x.x.x.jar 添加到项目构建路径后，即可调用类库以字符串形式输入公式快速计算结果。" },
+    { id: "sa8-6", ch: 8, hot: true, q: "6. 请说出几个在JDK库中使用设计模式的例子。", key: "高频背4个：① 装饰模式：Java IO（BufferedReader/Writer）；② 单例模式：Runtime/Calendar；③ 工厂模式：Boolean.valueOf；④ 观察者模式：Swing 事件监听。", ans: "1）装饰模式：Java IO 体系（如 BufferedReader、BufferedWriter）；\n2）单例模式：java.lang.Runtime、Calendar 等；\n3）工厂模式：Boolean.valueOf 等不可变类；\n4）观察者模式：Swing 及各类事件监听机制。" }
+  ];
+
+  // 13 个画圈模式（第三大题 15 分）
+  var PATTERNS_13 = [
+    {
+      id: "p-prototype", sec: "2.3", name: "原型模式（Prototype）", cat: "创建型", catTag: "tag-create",
+      signal: "看见方法名 <strong>clone()</strong>，或接口 <strong>Cloneable / Prototype</strong>，极简 3 个框 + 虚线实现 → 1 秒锁定「原型模式」！",
+      uml:
+"  [ <<interface>> Prototype ]  < - - -  [ Client ]\n" +
+"  | + clone() : Prototype   |           | + main() |\n" +
+"              △\n" +
+"              ┆ (虚线空心三角 implements)\n" +
+"  [ ConcretePrototype / Realizetype ]\n" +
+"  | + clone() : Object              |",
+      def: "用一个已经创建的实例作为原型，通过复制该原型对象来创建一个和原型相同或相似的新对象。",
+      features: "① 通过拷贝创建对象，比直接 new 性能更高；② 逃避构造函数的约束；③ 分为浅克隆（只复制基本类型与引用地址）和深克隆（连引用对象一并复制，常用序列化）。",
+      scenes: "① 对象之间相同或相似，仅个别属性不同时；② 对象创建过程比较复杂麻烦，但克隆很简单时；③ 动态生成大量相似实例（如奖状、邮件模板）。"
+    },
+    {
+      id: "p-absfactory", sec: "3.2", name: "抽象工厂模式（Abstract Factory）", cat: "创建型", catTag: "tag-create",
+      signal: "看见<strong>两棵及以上并排的产品继承树</strong>（ProductA + ProductB），且工厂接口含<strong>多个 createXxx()</strong>、具体工厂射出多条虚线箭头 → 1 秒锁定「抽象工厂」！",
+      uml:
+"  [ AbstractProductA ]       [ AbstractProductB ]\n" +
+"      △         △                △         △\n" +
+"    [ A1 ]    [ A2 ]           [ B1 ]    [ B2 ]\n" +
+"      ▲         ▲                ▲         ▲   (虚线依赖 new)\n" +
+"      └──[ ConcreteFactory1 ]────┘         │\n" +
+"                └────────[ ConcreteFactory2 ]┘\n" +
+"                   ┆                 ┆ (虚线空心三角 implements)\n" +
+"              [ <<interface>> AbstractFactory ]\n" +
+"              | + createProductA()            |\n" +
+"              | + createProductB()            |",
+      def: "为访问类提供一个创建一组相关或相互依赖对象（产品族）的接口，且访问类无须指定所要产品的具体类就能得到同族的不同等级的产品。",
+      features: "① 工厂方法升级版，一个具体工厂生产同一产品族下的多等级产品；② 优点：加新产品族方便（符合开闭原则）、保证同族配套一致；③ 缺点：加新产品等级需改全部工厂（违背开闭原则）。",
+      scenes: "① 需创建一系列相互关联配套的产品族（海尔/美的全家桶、不同皮肤 UI 组件）；② 系统有多个产品族但每次只使用其中一族。"
+    },
+    {
+      id: "p-builder", sec: "3.3", name: "建造者模式（Builder）", cat: "创建型", catTag: "tag-create",
+      signal: "看见 <strong>Director（指挥者/包工头）</strong> 聚合 <strong>Builder</strong>，且 Builder 里有一串 <strong>buildPartA() / buildPartB() + getResult()</strong> → 1 秒锁定「建造者模式」！",
+      uml:
+"  [ Director ] ◇──────> [ <<abstract>> Builder ] ◇──────> [ Product ]\n" +
+"  | - builder |         | # product : Product  |          | - partA |\n" +
+"  | + construct()       | + buildPartA()       |          | - partB |\n" +
+"                        | + buildPartB()       |\n" +
+"                        | + getResult()        |\n" +
+"                                   △\n" +
+"                                   │ (实线空心三角 extends)\n" +
+"                        [ ConcreteBuilder ]",
+      def: "将一个复杂对象的构造与它的表示分离，使同样的构建过程可以创建不同的表示。",
+      features: "① 4 角色：产品、抽象建造者、具体建造者、指挥者（退化模式省略 Director）；② 优点：封装性好、各具体建造者独立易扩展；③ 缺点：产品组成部分必须相同，差异大时不适用。",
+      scenes: "① 创建对象复杂由多部件构成，部件多变但建造顺序稳定（电脑组装、套餐搭配、客厅装修、汽车组装）；② 构建过程与最终表示需独立分离。"
+    },
+    {
+      id: "p-proxy", sec: "4.2", name: "代理模式（Proxy）", cat: "结构型", catTag: "tag-struct",
+      signal: "看见 <strong>RealSubject 和 Proxy 实现同一 Subject 接口</strong>，且 <strong>Proxy 内部直接持有 RealSubject</strong>（下面没有再派生装饰子类）→ 1 秒锁定「代理模式」！",
+      uml:
+"                [ <<interface>> Subject ]\n" +
+"                | + request() : void    |\n" +
+"                   △                 △\n" +
+"                   ┆                 ┆ (虚线空心三角 implements)\n" +
+"          [ RealSubject ] <────◇ [   Proxy   ]\n" +
+"          | + request() |        | - real : RealSubject |\n" +
+"                                 | + preRequest()       |\n" +
+"                                 | + request()          |",
+      def: "由于某些原因需要给某对象提供一个代理以控制对该对象的访问，访问对象通过代理对象作为中介间接引用目标对象。",
+      features: "① 3 角色：抽象主题、真实主题、代理类（分静态与动态代理）；② 优点：中介保护目标、扩展增强功能、降低耦合；③ 缺点：增加代理使请求处理变慢、增加系统复杂度。",
+      scenes: "① 远程代理（隐藏不同地址空间）；② 虚拟代理（开销大对象延迟加载）；③ 安全/保护代理（控制访问权限）；④ 附加功能处理（日志、缓存、火车票代售点）。"
+    },
+    {
+      id: "p-adapter", sec: "4.3", name: "适配器模式（Adapter）", cat: "结构型", catTag: "tag-struct",
+      signal: "看见 <strong>Adapter 一头实现 Target 接口（request），另一头继承或聚合方法名不同的 Adaptee（specificRequest）</strong> → 1 秒锁定「适配器模式」！",
+      uml:
+"  【类适配器】                         【对象适配器（推荐）】\n" +
+"  [Target]        [Adaptee]           [Target]\n" +
+"  |request()|     |specificReq()|     |request()|\n" +
+"      △               △                   △\n" +
+"      ┆(实现)         │(继承)             ┆(实现)\n" +
+"      └──[Adapter]────┘              [Adapter] ◇────> [Adaptee]\n" +
+"                                     |- adaptee|      |specificReq()|",
+      def: "将一个类的接口转换成客户希望的另外一个接口，使得原本由于接口不兼容而不能一起工作的那些类能一起工作。",
+      features: "① 3 角色：目标接口(Target)、适配者(Adaptee)、适配器(Adapter)；② 分「类适配器（继承，受单继承限制）」与「对象适配器（聚合，符合合成复用原则更优）」；③ 优点：复用旧代码、解耦。",
+      scenes: "① 老系统存在满足新需求的类但接口不一致；② 使用第三方组件但接口定义不同（电源转接头、TF转SD读卡器、InputStreamReader）。"
+    },
+    {
+      id: "p-decorator", sec: "5.1", name: "装饰模式（Decorator）★ 易漏圈", cat: "结构型", catTag: "tag-struct",
+      signal: "看见 <strong>Decorator 既实现 Component 又聚合 Component</strong>，并且 <strong>Decorator 下方还有多个具体装饰子类</strong> → 1 秒锁定「装饰模式」！",
+      uml:
+"                 [ <<interface>> Component ]\n" +
+"                 | + operation() : void    |\n" +
+"                    △                  △   ▲\n" +
+"                    ┆                  ┆   │ (聚合：持有单个 Component)\n" +
+"           [ ConcreteComponent ]  [ Decorator ] ◇──┘\n" +
+"                                  | - component : Component |\n" +
+"                                      △           △\n" +
+"                                      │ (extends) │\n" +
+"                         [ ConcreteDecoratorA ] [ ConcreteDecoratorB ]",
+      def: "指在不改变现有对象结构的情况下，动态地给该对象增加一些职责（即增加其额外功能）的模式。",
+      features: "① 4 角色：抽象构件、具体构件、抽象装饰、具体装饰；② 优点：比静态继承更灵活、避免子类爆炸、可多层嵌套动态叠加且满足开闭原则；③ 缺点：小对象过多增加排错难度。",
+      scenes: "① 动态透明给单个对象添加可撤销职责；② 不宜用继承或继承会导致子类爆炸（Java IO 流 BufferedReader/Writer、孙悟空72变、奶茶加料）。"
+    },
+    {
+      id: "p-flyweight", sec: "5.3", name: "享元模式（Flyweight）", cat: "结构型", catTag: "tag-struct",
+      signal: "看见 <strong>FlyweightFactory 里有 HashMap / List 缓存池</strong>聚合 <strong>Flyweight</strong>，或出现 <strong>UnsharedConcreteFlyweight（外部状态）</strong> → 1 秒锁定「享元模式」！",
+      uml:
+"  [ FlyweightFactory ] ◇──────> [ <<interface>> Flyweight ]\n" +
+"  | - pool : HashMap |          | + operation(Unshared)   |\n" +
+"  | + getFlyweight() |                      △\n" +
+"                                            ┆ (implements)\n" +
+"                                [ ConcreteFlyweight ]\n" +
+"                                | - key (内部共享状态) |\n" +
+"                                            ┆ (依赖外部状态)\n" +
+"                                            ▼\n" +
+"                              [ UnsharedConcreteFlyweight ]",
+      def: "运用共享技术来有效地支持大量细粒度对象的复用，通过共享已有对象大幅减少创建的对象数量与内存开销。",
+      features: "① 4 角色：抽象享元、具体享元、非享元（外部状态）、享元工厂；② 区分「内部状态（共享不变）」与「外部状态（非共享外部传入）」；③ 优点：极省内存；缺点：内外分离增加复杂度。",
+      scenes: "① 系统存在大量相同/相似细粒度对象致内存开销大；② 大多数状态可外部化（围棋棋子、文本字符、线程池、Java String 常量池/Integer 缓存）。"
+    },
+    {
+      id: "p-composite", sec: "5.4", name: "组合模式（Composite）", cat: "结构型", catTag: "tag-struct",
+      signal: "看见 <strong>Leaf</strong> 和 <strong>Composite</strong> 都继承/实现 <strong>Component</strong>，且 <strong>Composite 含 List&lt;Component&gt; 自聚合回 Component</strong> → 1 秒锁定「组合模式」！",
+      uml:
+"             ┌────────── [ Component ] ──────────┐\n" +
+"             │           | + operation() |       │\n" +
+"      (聚合  │              △         △          │\n" +
+"       0..*) ◇              │         │ (继承)   │\n" +
+"       [ Composite ]────────┘         └──── [  Leaf  ]\n" +
+"       | - children : List<Component> |     | + operation() |\n" +
+"       | + add() / remove()           |\n" +
+"       | + operation()                |",
+      def: "有时又叫部分-整体模式，是将对象组合成树状的层次结构，用来表示“整体-部分”的关系，使用户对单个对象和组合对象具有一致的访问性。",
+      features: "① 3 角色：抽象构件(Component)、树叶构件(Leaf)、树枝构件(Composite)；② 分「透明式（add/remove 放父类）」与「安全式（只放树枝）」；③ 优点：一致对待整体与部分、符合开闭原则。",
+      scenes: "① 任何表示「部分-整体」树形层次结构的场景（文件系统文件夹与文件、多级菜单、公司组织架构、购物车大袋套小袋）。"
+    },
+    {
+      id: "p-strategy", sec: "6.3", name: "策略模式（Strategy）", cat: "行为型", catTag: "tag-behave",
+      signal: "看见 <strong>Context 聚合 Strategy 接口</strong>，下面挂着多个平级算法实现类（排序/支付/打折），且具体策略<strong>不回指 Context</strong> → 1 秒锁定「策略模式」！",
+      uml:
+"  [   Context   ] ◇──────> [ <<interface>> Strategy ]\n" +
+"  | - strategy  |          | + strategyMethod()     |\n" +
+"  | + setStrategy()                △           △\n" +
+"  | + method()                     ┆ (实现)    ┆\n" +
+"                       [ ConcreteStrategyA ] [ ConcreteStrategyB ]",
+      def: "定义了一系列算法，并将每个算法封装起来，使它们可以相互替换，且算法的变化不会影响使用算法的客户。",
+      features: "① 3 角色：抽象策略(Strategy)、具体策略、环境类(Context)；② 优点：消除多重 if-else、算法自由切换、符合开闭原则；③ 缺点：客户端需知所有策略，策略多时类膨胀。",
+      scenes: "① 动态在多种算法中选一种（排序、旅游出行、促销打折、支付）；② 类含大量条件分支 if-else；③ 需隐藏具体算法实现与数据结构。"
+    },
+    {
+      id: "p-chain", sec: "7.1", name: "职责链模式（Chain of Responsibility）", cat: "行为型", catTag: "tag-behave",
+      signal: "看见抽象父类 <strong>Handler 有一条指回自己的自关联箭头（next / successor）</strong>，且带 <strong>setNext() + handleRequest()</strong> → 1 秒锁定「职责链模式」！",
+      uml:
+"            ┌──────────┐\n" +
+"            │          ▼ (自关联 next : Handler)\n" +
+"       [ <<abstract>> Handler ]\n" +
+"       | - next : Handler     |\n" +
+"       | + setNext(Handler)   |\n" +
+"       | + handleRequest()    |\n" +
+"            △            △\n" +
+"            │ (extends)  │\n" +
+"  [ ConcreteHandler1 ] [ ConcreteHandler2 ]",
+      def: "为了避免请求发送者与多个请求处理者耦合在一起，将所有请求的处理者通过前一对象记住其下一个对象的引用而连成一条链；请求沿链传递直到有对象处理它为止。",
+      features: "① 3 角色：抽象处理者(Handler)、具体处理者、客户类；② 优点：解耦发送与接收者、动态调链增删节点、符合开闭与单一职责；③ 缺点：不保证一定被处理、链长降性能。",
+      scenes: "① 多个对象可处理同一请求由运行时决定（请假多级审批、Java 异常捕获机制、Servlet FilterChain）；② 不明确指定接收者提交请求。"
+    },
+    {
+      id: "p-observer", sec: "7.3", name: "观察者模式（Observer）", cat: "行为型", catTag: "tag-behave",
+      signal: "看见 <strong>Subject（含 observers 集合 + add/notify）</strong> 聚合 <strong>Observer（含 update/response）</strong>，两侧各挂具体子类 → 1 秒锁定「观察者模式」！",
+      uml:
+"  [ <<abstract>> Subject ] ◇──────> [ <<interface>> Observer ]\n" +
+"  | # observers : List   |          | + update() / response() |\n" +
+"  | + add() / notify()   |                 △           △\n" +
+"            △                              ┆ (实现)    ┆\n" +
+"            │ (extends)           [ ConcreteObs1 ] [ ConcreteObs2 ]\n" +
+"  [ ConcreteSubject ]",
+      def: "指多个对象间存在一对多的依赖关系，当一个对象的状态发生改变时，所有依赖于它的对象都得到通知并被自动更新（又称发布-订阅模式）。",
+      features: "① 4 角色：抽象主题(Subject)、具体主题、抽象观察者(Observer)、具体观察者；② 优点：降低目标与观察者耦合（依赖倒置）、支持广播联动；③ 缺点：观察者过多耗时、可能循环依赖。",
+      scenes: "① 一对象状态变化需通知多对象联动更新（天气系统视图、猫叫→老鼠跑+主人醒、公众号推送、股票提醒、GUI 事件监听）。"
+    },
+    {
+      id: "p-mediator", sec: "7.4", name: "中介者模式（Mediator）", cat: "行为型", catTag: "tag-behave",
+      signal: "看见 <strong>Mediator（register/relay）和 Colleague（同事类，send/receive）双向关联</strong>（网状变星形）→ 1 秒锁定「中介者模式」！",
+      uml:
+"  [ <<abstract>> Mediator ] <──────────◇ [ <<abstract>> Colleague ]\n" +
+"  | + register(Colleague) |              | # mediator : Mediator  |\n" +
+"  | + relay(Colleague)    |              | + send() / receive()   |\n" +
+"             △                              △              △\n" +
+"             │ (extends)                    │ (extends)    │\n" +
+"  [ ConcreteMediator ] ◇──> (colleagues) [ Colleague1 ] [ Colleague2 ]\n" +
+"  | - colleagues : List |",
+      def: "定义一个中介对象来封装一系列对象之间的交互，使原有对象之间的耦合松散（网状关系变为星形结构），且可以独立地改变它们之间的交互。",
+      features: "① 4 角色：抽象中介者、具体中介者、抽象同事类、具体同事类；② 优点：网状多对多简化为星形一对多、降耦合、符合迪米特法则；③ 缺点：同事多时具体中介者极庞大难维护。",
+      scenes: "① 对象间存在复杂网状引用结构混乱；② 需多类间协调中心（聊天室服务器、航空交通管制塔台、房产中介平台、MVC Controller）。"
+    },
+    {
+      id: "p-visitor", sec: "8.2", name: "访问者模式（Visitor）", cat: "行为型", catTag: "tag-behave",
+      signal: "看见 <strong>Visitor 有多个 visit(ElementA/B)</strong>，同时 <strong>Element 有 accept(Visitor)</strong>，还有 <strong>ObjectStructure</strong> 聚合 Element → 1 秒锁定「访问者模式」！",
+      uml:
+"  [ <<interface>> Visitor ] < - - - - - > [ <<interface>> Element ]\n" +
+"  | + visit(ElementA)     |   (双向依赖    | + accept(Visitor)     |\n" +
+"  | + visit(ElementB)     |   双分派!)         △            △\n" +
+"        △           △                          ┆            ┆\n" +
+"  [ VisitorA ] [ VisitorB ]             [ ElementA ]  [ ElementB ]\n" +
+"                                                   ▲\n" +
+"                       [ ObjectStructure ] ◇───────┘ (聚合 List<Element>)",
+      def: "将作用于某种数据结构中的各元素的操作分离出来封装成独立的类，使其在不改变数据结构的前提下可以添加作用于这些元素的新的操作。",
+      features: "① 5 角色：抽象/具体访问者、抽象/具体元素、对象结构；② accept+visit 实现双分派；③ 优点：加新操作极易（符合开闭）、单一职责；④ 缺点：加新元素极难（违背开闭）、破坏封装。",
+      scenes: "① 元素数据结构相对稳定，但操作经常增加（CEO/CTO 不同视角考核员工、医院药单划价员与药房访问、艺术/造币公司加工相同材料）。"
+    }
+  ];
+
+  // 11 道读码原题
+  var ANALYZE_QS = [
+    {
+      id: "an-prototype", pat: "原型模式（2.3）", title: "第 2 章原题 · Student 克隆（认模式 + 写运行结果）",
+      code:
+"public class N2Client {\n" +
+"    public static void main(String[] args) throws CloneNotSupportedException {\n" +
+"        Student Stu1 = new Student();\n" +
+"        Student Stu2 = (Student) Stu1.clone();\n" +
+"        String info = Stu1 == Stu2 ? \"同一人\" : \"不同人\";\n" +
+"        System.out.println(\"学生Stu1和Stu2是\" + info);\n" +
+"    }\n" +
+"}\n" +
+"class Student implements Cloneable {\n" +
+"    Student() { System.out.println(\"学生对象创建成功！\"); }\n" +
+"    public Object clone() throws CloneNotSupportedException {\n" +
+"        System.out.println(\"学生对象拷贝成功！\");\n" +
+"        return (Student) super.clone();\n" +
+"    }\n" +
+"}",
+      mode: "原型模式（Prototype）—— 抓关键词：implements Cloneable + super.clone()",
+      output: "学生对象创建成功！\n学生对象拷贝成功！\n学生Stu1和Stu2是不同人\n（※ 易错点：clone() 不会再次调用构造方法！且克隆出的是新内存地址，所以 == 为 false）"
+    },
+    {
+      id: "an-builder", pat: "建造者模式（3.3）", title: "第 3 章原题 · 客厅装修 ParlourDecorator（巨坑预警！）",
+      code:
+"class ProjectManager { // 指挥者 Director\n" +
+"    private Decorator builder;\n" +
+"    public ProjectManager(Decorator builder) { this.builder = builder; }\n" +
+"    public Parlour decorate() {\n" +
+"        builder.buildWall();\n" +
+"        builder.buildTV();\n" +
+"        builder.buildSofa();\n" +
+"        return builder.getResult();\n" +
+"    }\n" +
+"}\n" +
+"abstract class Decorator { // ⚠️ 名字叫Decorator(装修工)，但其实是抽象建造者！\n" +
+"    protected Parlour product = new Parlour();\n" +
+"    public abstract void buildWall();\n" +
+"    public abstract void buildTV();\n" +
+"    public abstract void buildSofa();\n" +
+"    public Parlour getResult() { return product; }\n" +
+"}",
+      mode: "建造者模式（Builder）—— ⚠️ 巨坑：类名故意叫 Decorator（装修工），别被骗成装饰模式！看到 ProjectManager 按步骤调 buildWall/buildTV/buildSofa + getResult 就是建造者！",
+      output: "结构关系：ProjectManager(指挥者) ◇──> Decorator(抽象建造者) ◇──> Parlour(产品)；ConcreteDecorator1/2 继承 Decorator。"
+    },
+    {
+      id: "an-proxy", pat: "代理模式（4.2）", title: "第 4 章原题 · 韶关公司招聘 ProxyTest（认模式 + 写运行结果）",
+      code:
+"public class ProxyTest {\n" +
+"    public static void main(String[] args) {\n" +
+"        Proxy proxy = new Proxy();\n" +
+"        proxy.recruit();\n" +
+"    }\n" +
+"}\n" +
+"interface Company { void recruit(); }\n" +
+"class RealCompany implements Company {\n" +
+"    public void recruit() { System.out.println(\"韶关公司正在招聘人才...\"); }\n" +
+"}\n" +
+"class Proxy implements Company {\n" +
+"    private RealCompany sgCompany;\n" +
+"    public void recruit() {\n" +
+"        if (sgCompany == null) { sgCompany = new RealCompany(); }\n" +
+"        prerecruit();\n" +
+"        sgCompany.recruit();\n" +
+"        postrecruit();\n" +
+"    }\n" +
+"    public void prerecruit() { System.out.println(\"招聘人才之前的准备工作。\"); }\n" +
+"    public void postrecruit() { System.out.println(\"招聘人才之后的培训工作。\"); }\n" +
+"}",
+      mode: "代理模式（Proxy）—— RealCompany 与 Proxy 实现同一 Company 接口，Proxy 内部持有 RealCompany 并在前后增强。",
+      output: "招聘人才之前的准备工作。\n韶关公司正在招聘人才...\n招聘人才之后的培训工作。"
+    },
+    {
+      id: "an-proxy2", pat: "代理+简单工厂（4.2）", title: "第 4 章原题 · 图像处理 ImageProcessorProxy（认模式 + 写运行结果）",
+      code:
+"public class ProxyClient {\n" +
+"    public static void main(String[] args) {\n" +
+"        ImageProcessor proxy = new ImageProcessorProxy(\"grayscale\");\n" +
+"        proxy.processImage(\"path/image.jpg\");\n" +
+"        ImageProcessor blurProxy = new ImageProcessorProxy(\"blur\");\n" +
+"        blurProxy.processImage(\"path/image.jpg\");\n" +
+"    }\n" +
+"}\n" +
+"// ImageProcessorFactory 用 switch-case 创建 GrayscaleProcessor / BlurProcessor\n" +
+"// ImageProcessorProxy.processImage() 依次打印：代理前记录日志 → realProcessor.processImage → 代理后缓存处理",
+      mode: "简单工厂模式 + 代理模式（看到 Factory 的 switch-case + Proxy 前后记录日志和缓存）",
+      output: "代理前记录日志的图像是path/image.jpg\n被灰度处理的图像路径：path/image.jpg\n代理后缓存处理的图像是 path/image.jpg\n代理前记录日志的图像是path/image.jpg\n被模糊处理的图像路径：path/image.jpg\n代理后缓存处理的图像是 path/image.jpg"
+    },
+    {
+      id: "an-decorator", pat: "装饰模式（5.1）", title: "第 5 章原题 · 孙悟空七十二变 SunWukong（认模式 + 写运行结果）",
+      code:
+"public class N501SunWukong {\n" +
+"    public static void main(String[] args) {\n" +
+"        SunWukong m0 = new original();\n" +
+"        m0.display();\n" +
+"        SunWukong m1 = new YangJian(m0);\n" +
+"        m1.display();\n" +
+"        SunWukong m2 = new XianTao(m0);\n" +
+"        m2.display();\n" +
+"    }\n" +
+"}\n" +
+"// Changer 实现 SunWukong 并聚合 SunWukong m；YangJian / XianTao 继承 Changer\n" +
+"// display() 中先 setChanger() 修改文字，再 super.display()",
+      mode: "装饰模式（Decorator）—— 外部把 m0 传进 new YangJian(m0) / new XianTao(m0) 动态包装增强！",
+      output: "孙悟空原身是一只猴子\n孙悟空现在变成二郎神\n孙悟空现在变成仙桃"
+    },
+    {
+      id: "an-flyweight", pat: "享元模式（5.3）", title: "第 5 章原题 · 厨具工厂 FlyweightTest（认模式 + 写运行结果）",
+      code:
+"public class FlyweightTest {\n" +
+"    public static void main(String[] args) {\n" +
+"        WareFactory df = new WareFactory(); // 构造时池里预先放入 1个饭碗 + 1个杯子\n" +
+"        System.out.println(\"厨具种类:\" + df.getTotalWare());\n" +
+"        KitchenWare kw = df.getKitchenWare(\"饭碗\"); kw.printType();\n" +
+"        kw = df.getKitchenWare(\"杯子\"); kw.printType();\n" +
+"        kw = df.getKitchenWare(\"饭碗\"); kw.printType();\n" +
+"        kw = df.getKitchenWare(\"杯子\"); kw.printType();\n" +
+"        System.out.println(\"获取的厨具数:\" + df.gettotalNum());\n" +
+"    }\n" +
+"}",
+      mode: "享元模式（Flyweight）—— WareFactory 内部用集合缓存复用 Bowl 和 Cup 两个对象，调 4 次仍只有 2 个对象！",
+      output: "厨具种类:2\n获取饭碗1个 \n获取杯子1个 \n获取饭碗1个 \n获取杯子1个 \n获取的厨具数:4"
+    },
+    {
+      id: "an-strategy", pat: "策略模式（6.3）", title: "第 6 章原题 · 排序算法 StrategyTest（认模式 + 写运行结果）",
+      code:
+"public class StrategyTest {\n" +
+"    public static void main(String[] args) {\n" +
+"        Context c = new Context();\n" +
+"        SortStrategy s = new BubbleSort();\n" +
+"        c.setStrategy(s); c.sortMethod(null);\n" +
+"        System.out.println(\"-------------------\");\n" +
+"        s = new InsertionSort();\n" +
+"        c.setStrategy(s); c.sortMethod(null);\n" +
+"    }\n" +
+"}",
+      mode: "策略模式（Strategy）—— Context + setStrategy() 动态切换不同排序算法。",
+      output: "数据data采用冒泡排序\n-------------------\n数据data采用插入排序"
+    },
+    {
+      id: "an-chain", pat: "职责链模式（7.1）", title: "第 7 章原题 · 请假审批 LeaveApprovalTest（认模式 + 写运行结果）",
+      code:
+"public class LeaveApprovalTest {\n" +
+"    public static void main(String[] args) {\n" +
+"        Leader teacher1 = new ClassAdviser();  // <=1天\n" +
+"        Leader teacher2 = new Counselor();     // <=2天\n" +
+"        Leader teacher3 = new Secretary();     // <=7天\n" +
+"        Leader teacher4 = new DeanOfStudies(); // <=14天\n" +
+"        teacher1.setNext(teacher2);\n" +
+"        teacher2.setNext(teacher3);\n" +
+"        teacher3.setNext(teacher4);\n" +
+"        teacher1.handleRequest(6);\n" +
+"    }\n" +
+"}",
+      mode: "职责链模式（Chain of Responsibility）—— setNext() 串成链条，handleRequest(6) 沿链传递。",
+      output: "学院书记批准您请假6天。\n（※ 追踪逻辑：6>1 传给辅导员 → 6>2 传给学院书记 → 6<=7 批准！）"
+    },
+    {
+      id: "an-observer", pat: "观察者模式（7.3）", title: "第 7 章原题 · 猫叫老鼠跑主人醒 CatCry（认模式 + 写运行结果）",
+      code:
+"public class CatCry {\n" +
+"    public static void main(String[] args) {\n" +
+"        Subject bCat = new Cat();\n" +
+"        Observer watcher1 = new Mouse();\n" +
+"        Observer watcher2 = new Master();\n" +
+"        bCat.addObserver(watcher1);\n" +
+"        bCat.addObserver(watcher2);\n" +
+"        bCat.cry();\n" +
+"    }\n" +
+"}\n" +
+"// Cat.cry() 先打印“猫叫了几声...”，再遍历 obsList 依次调 obs.response()",
+      mode: "观察者模式（Observer）—— addObserver() 注册监听者，cry() 遍历通知全部观察者。",
+      output: "猫叫了几声...\n老鼠吓跑了！\n主人被惊醒了！"
+    },
+    {
+      id: "an-mediator", pat: "中介者模式（7.4）", title: "第 7 章原题 · 飞机空中交通管制 MediatorTest（认模式 + 写运行结果）",
+      code:
+"public class MediatorTest {\n" +
+"    public static void main(String[] args) {\n" +
+"        AirController controller = new AirController();\n" +
+"        Airplane plane1 = new Airplane(\"1\", \"航班CA1509\", controller);\n" +
+"        Airplane plane2 = new Airplane(\"2\", \"航班CZ8888\", controller);\n" +
+"        controller.registerAirplane(plane1);\n" +
+"        controller.registerAirplane(plane2);\n" +
+"        plane1.send(\"CA1509航班预计将延误30分钟到达上海虹桥机场T2航站楼\");\n" +
+"        plane2.send(\"CZ8888航班调整了起飞时间为2025年2月8日18点30分\");\n" +
+"    }\n" +
+"}\n" +
+"// AirController.send(msg, sender) 遍历所有飞机，if (airplane != sender) airplane.receive(msg, sender);",
+      mode: "中介者模式（Mediator）—— 飞机不互发，全通过 AirController 转发给除自己外的其他飞机。",
+      output: "航班CA1509 to 航班CZ8888: CA1509航班预计将延误30分钟到达上海虹桥机场T2航站楼\n航班CZ8888 to 航班CA1509: CZ8888航班调整了起飞时间为2025年2月8日18点30分"
+    },
+    {
+      id: "an-visitor", pat: "访问者模式（8.2）", title: "第 8 章原题 · CEO/CTO 考核员工 VisitorTest（认模式 + 写运行结果）",
+      code:
+"public class VisitorTest {\n" +
+"    public static void main(String[] args) {\n" +
+"        Company company = new Company();\n" +
+"        company.addStaff(new Manager(\"张三\"));\n" +
+"        company.addStaff(new Engineer(\"李四\"));\n" +
+"        Visitor ceoVisitor = new CEOVisitor();\n" +
+"        Visitor ctoVisitor = new CTOVisitor();\n" +
+"        System.out.println(\"CEO访问：\");\n" +
+"        company.accept(ceoVisitor);\n" +
+"        System.out.println(\"CTO访问：\");\n" +
+"        company.accept(ctoVisitor);\n" +
+"    }\n" +
+"}\n" +
+"// Manager/Engineer 的 accept(Visitor v) 里面写 v.visit(this); （双分派核心！）",
+      mode: "访问者模式（Visitor）—— 元素 accept(visitor) 里回调 visitor.visit(this)，不同访问者对同一批员工执行不同统计！",
+      output: "CEO访问：\n产品经理张三：绩效指标KPI是[随机数], 产品数量[随机数]\n工程师李四：绩效指标KPI是[随机数]\nCTO访问：\n产品经理张三：产品数量（KPI表示）是[随机数]\n工程师李四：代码行数是 [随机数]"
+    }
+  ];
+
+  // 13 套最简 Print 考场代码模板
+  var CODE_TEMPLATES = [
+    {
+      sec: "2.3", name: "原型模式（Prototype）最简 Print 骨架",
+      note: "2 个必写点：① implements Cloneable；② 重写 clone() 并调 super.clone()。",
+      lines: [
+        "// 1. 具体原型类实现 Cloneable 接口",
+        "class Realizetype {{implements Cloneable}} {",
+        "    Realizetype() { System.out.println(\"具体原型创建成功！\"); }",
+        "    public Object {{clone()}} throws CloneNotSupportedException {",
+        "        System.out.println(\"具体原型复制成功！\");",
+        "        return {{(Realizetype) super.clone()}};",
+        "    }",
+        "}",
+        "// 2. 测试类调用 clone()",
+        "Realizetype obj1 = new Realizetype();",
+        "Realizetype obj2 = (Realizetype) {{obj1.clone()}};"
+      ]
+    },
+    {
+      sec: "3.2", name: "抽象工厂模式（Abstract Factory）最简 Print 骨架",
+      note: "2 个产品接口 + 含 2 个 create 方法的工厂接口 + 具体工厂 new 出一族产品。",
+      lines: [
+        "interface ProductA { void show(); }",
+        "interface ProductB { void show(); }",
+        "class ProductA1 implements ProductA { public void show() { System.out.println(\"产品A1\"); } }",
+        "class ProductB1 implements ProductB { public void show() { System.out.println(\"产品B1\"); } }",
+        "// 抽象工厂：打包多个创建方法",
+        "interface AbstractFactory {",
+        "    {{ProductA createProductA();}}",
+        "    {{ProductB createProductB();}}",
+        "}",
+        "class ConcreteFactory1 {{implements AbstractFactory}} {",
+        "    public ProductA createProductA() { return {{new ProductA1()}}; }",
+        "    public ProductB createProductB() { return {{new ProductB1()}}; }",
+        "}"
+      ]
+    },
+    {
+      sec: "3.3", name: "建造者模式（Builder）最简 Print 骨架",
+      note: "Product(set方法) + Builder(持有 #product + 抽象步 + getResult) + Director(按序组装)。",
+      lines: [
+        "class Product {",
+        "    private String partA, partB;",
+        "    public void setPartA(String a) { this.partA = a; }",
+        "    public void setPartB(String b) { this.partB = b; }",
+        "    public void show() { System.out.println(partA + \", \" + partB); }",
+        "}",
+        "abstract class Builder {",
+        "    protected {{Product product = new Product()}}; // 聚合持有半成品",
+        "    public abstract void buildPartA();",
+        "    public abstract void buildPartB();",
+        "    public Product {{getResult()}} { return product; }",
+        "}",
+        "class ConcreteBuilder extends Builder {",
+        "    public void buildPartA() { product.setPartA(\"建造A\"); }",
+        "    public void buildPartB() { product.setPartB(\"建造B\"); }",
+        "}",
+        "class Director {",
+        "    private {{Builder builder}};",
+        "    public Director(Builder builder) { this.builder = builder; }",
+        "    public Product construct() {",
+        "        {{builder.buildPartA(); builder.buildPartB();}}",
+        "        return {{builder.getResult()}};",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      sec: "4.2", name: "代理模式（Proxy）最简 Print 骨架",
+      note: "RealSubject 与 Proxy 实现同一接口；Proxy 持有 RealSubject 并在前后 print 增强。",
+      lines: [
+        "interface Subject { void request(); }",
+        "class RealSubject implements Subject {",
+        "    public void request() { System.out.println(\"访问真实主题...\"); }",
+        "}",
+        "class Proxy {{implements Subject}} {",
+        "    private {{RealSubject realSubject}};",
+        "    public void request() {",
+        "        if (realSubject == null) { realSubject = new RealSubject(); }",
+        "        System.out.println(\"访问前预处理\");",
+        "        {{realSubject.request()}}; // 调用真实对象",
+        "        System.out.println(\"访问后收尾处理\");",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      sec: "4.3", name: "适配器模式（Adapter）最简 Print 骨架（对象适配器）",
+      note: "Adapter 实现 Target 接口，构造传入 Adaptee，request() 里转调 adaptee.specificRequest()。",
+      lines: [
+        "interface Target { void request(); }",
+        "class Adaptee {",
+        "    public void specificRequest() { System.out.println(\"旧接口功能被调用\"); }",
+        "}",
+        "// 对象适配器（类适配器只需改成 extends Adaptee implements Target）",
+        "class ObjectAdapter {{implements Target}} {",
+        "    private {{Adaptee adaptee}};",
+        "    public ObjectAdapter(Adaptee adaptee) { this.adaptee = adaptee; }",
+        "    public void request() {",
+        "        {{adaptee.specificRequest()}}; // 接口转换核心！",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      sec: "5.1", name: "装饰模式（Decorator）最简 Print 骨架",
+      note: "Decorator 实现并聚合 Component（构造传入），具体装饰类调 super.operation() + 新增 print。",
+      lines: [
+        "interface Component { void operation(); }",
+        "class ConcreteComponent implements Component {",
+        "    public void operation() { System.out.println(\"基础功能\"); }",
+        "}",
+        "abstract class Decorator {{implements Component}} {",
+        "    private {{Component component}};",
+        "    public Decorator(Component component) { this.component = component; }",
+        "    public void operation() { {{component.operation()}}; }",
+        "}",
+        "class ConcreteDecorator {{extends Decorator}} {",
+        "    public ConcreteDecorator(Component c) { super(c); }",
+        "    public void operation() {",
+        "        {{super.operation()}};",
+        "        System.out.println(\"动态添加额外装饰功能\");",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      sec: "5.3", name: "享元模式（Flyweight）最简 Print 骨架",
+      note: "FlyweightFactory 用 HashMap 缓存享元对象，池里有直接拿、没有才 new 并 put。",
+      lines: [
+        "interface Flyweight { void operation(String outState); }",
+        "class ConcreteFlyweight implements Flyweight {",
+        "    private String key; // 内部共享状态",
+        "    public ConcreteFlyweight(String key) { this.key = key; }",
+        "    public void operation(String outState) {",
+        "        System.out.println(\"享元\" + key + \"被调用，外部状态:\" + outState);",
+        "    }",
+        "}",
+        "class FlyweightFactory {",
+        "    private {{HashMap<String, Flyweight> flyweights = new HashMap<>()}};",
+        "    public Flyweight getFlyweight(String key) {",
+        "        Flyweight f = {{flyweights.get(key)}};",
+        "        if (f == null) {",
+        "            f = new ConcreteFlyweight(key);",
+        "            {{flyweights.put(key, f)}};",
+        "        }",
+        "        return f;",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      sec: "5.4", name: "组合模式（Composite）最简 Print 骨架（安全式/透明式）",
+      note: "Composite 持有 ArrayList<Component>，operation() 里 for 循环递归调每个孩子的 operation()。",
+      lines: [
+        "interface Component { void operation(); }",
+        "class Leaf implements Component {",
+        "    private String name;",
+        "    public Leaf(String name) { this.name = name; }",
+        "    public void operation() { System.out.println(\"访问树叶:\" + name); }",
+        "}",
+        "class Composite {{implements Component}} {",
+        "    private {{ArrayList<Component> children = new ArrayList<>()}};",
+        "    public void add(Component c) { children.add(c); }",
+        "    public void remove(Component c) { children.remove(c); }",
+        "    public void operation() {",
+        "        for (Component c : children) { {{c.operation()}}; } // 递归核心",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      sec: "6.3", name: "策略模式（Strategy）最简 Print 骨架",
+      note: "Strategy 接口 + 具体策略 + Context(持有 strategy、setStrategy、调 strategy.strategyMethod())。",
+      lines: [
+        "interface Strategy { void strategyMethod(); }",
+        "class ConcreteStrategyA implements Strategy {",
+        "    public void strategyMethod() { System.out.println(\"执行策略A\"); }",
+        "}",
+        "class ConcreteStrategyB implements Strategy {",
+        "    public void strategyMethod() { System.out.println(\"执行策略B\"); }",
+        "}",
+        "class Context {",
+        "    private {{Strategy strategy}};",
+        "    public void setStrategy(Strategy s) { {{this.strategy = s}}; }",
+        "    public void strategyMethod() { {{strategy.strategyMethod()}}; }",
+        "}"
+      ]
+    },
+    {
+      sec: "7.1", name: "职责链模式（Chain of Responsibility）最简 Print 骨架",
+      note: "Handler 含 private Handler next + setNext/getNext；能处理 print，不能调 getNext().handleRequest()。",
+      lines: [
+        "abstract class Handler {",
+        "    private {{Handler next}};",
+        "    public void setNext(Handler next) { this.next = next; }",
+        "    public Handler getNext() { return next; }",
+        "    public abstract void handleRequest(String request);",
+        "}",
+        "class ConcreteHandler1 extends Handler {",
+        "    public void handleRequest(String req) {",
+        "        if (req.equals(\"one\")) {",
+        "            System.out.println(\"处理者1处理该请求！\");",
+        "        } else if ({{getNext() != null}}) {",
+        "            {{getNext().handleRequest(req)}}; // 传给下一个节点",
+        "        } else { System.out.println(\"无人处理该请求！\"); }",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      sec: "7.3", name: "观察者模式（Observer）最简 Print 骨架",
+      note: "Subject 维护 List<Observer> + add + notifyObserver() 遍历调用 obs.response()。",
+      lines: [
+        "interface Observer { void response(); }",
+        "class ConcreteObserver1 implements Observer {",
+        "    public void response() { System.out.println(\"观察者1作出反应！\"); }",
+        "}",
+        "abstract class Subject {",
+        "    protected {{List<Observer> observers = new ArrayList<>()}};",
+        "    public void add(Observer obs) { observers.add(obs); }",
+        "    public abstract void notifyObserver();",
+        "}",
+        "class ConcreteSubject extends Subject {",
+        "    public void notifyObserver() {",
+        "        System.out.println(\"目标状态变化，通知观察者...\");",
+        "        for (Observer obs : observers) { {{obs.response()}}; }",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      sec: "7.4", name: "中介者模式（Mediator）最简 Print 骨架",
+      note: "Colleague 持有 mediator，send() 调 mediator.relay(this)；ConcreteMediator 遍历转发非自己同事。",
+      lines: [
+        "abstract class Mediator {",
+        "    public abstract void register(Colleague c);",
+        "    public abstract void relay(Colleague cl);",
+        "}",
+        "abstract class Colleague {",
+        "    protected {{Mediator mediator}};",
+        "    public void setMedium(Mediator m) { this.mediator = m; }",
+        "    public abstract void receive();",
+        "    public abstract void send();",
+        "}",
+        "class ConcreteMediator extends Mediator {",
+        "    private List<Colleague> list = new ArrayList<>();",
+        "    public void register(Colleague c) { list.add(c); c.setMedium(this); }",
+        "    public void relay(Colleague cl) {",
+        "        for (Colleague c : list) {",
+        "            if ({{!c.equals(cl)}}) { {{c.receive()}}; } // 转发给其他同事",
+        "        }",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      sec: "8.2", name: "访问者模式（Visitor）最简 Print 骨架",
+      note: "双分派灵魂：Element.accept(v) 里写 v.visit(this)；ObjectStructure 遍历调 e.accept(v)。",
+      lines: [
+        "interface Visitor {",
+        "    void visit(ConcreteElementA e);",
+        "    void visit(ConcreteElementB e);",
+        "}",
+        "class ConcreteVisitorA implements Visitor {",
+        "    public void visit(ConcreteElementA e) { System.out.println(\"访问者A访问元素A\"); }",
+        "    public void visit(ConcreteElementB e) { System.out.println(\"访问者A访问元素B\"); }",
+        "}",
+        "interface Element { void {{accept(Visitor v)}}; }",
+        "class ConcreteElementA implements Element {",
+        "    public void accept(Visitor v) { {{v.visit(this)}}; } // 双分派核心！",
+        "}",
+        "class ObjectStructure {",
+        "    private List<Element> list = new ArrayList<>();",
+        "    public void add(Element e) { list.add(e); }",
+        "    public void accept(Visitor v) {",
+        "        for (Element e : list) { {{e.accept(v)}}; }",
+        "    }",
+        "}"
+      ]
+    }
+  ];
+
+  // ==========================================================
+  // 持久化 & 主题
+  // ==========================================================
+  var state = { mcq: {}, saDone: {}, patDone: {}, autoNext: false };
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed.mcq) state.mcq = parsed.mcq;
+      if (parsed.saDone) state.saDone = parsed.saDone;
+      if (parsed.patDone) state.patDone = parsed.patDone;
+      if (typeof parsed.autoNext === "boolean") state.autoNext = parsed.autoNext;
+    }
+  } catch (e) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.getElementById("themeToggleBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#141716" : "#F0ECE5");
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+  }
+
+  var savedTheme = "light";
+  try { savedTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (e) {}
+  applyTheme(savedTheme);
+
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(showToast._id);
+    showToast._id = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // ==========================================================
+  // KPI 更新
+  // ==========================================================
+  function updateKpis() {
+    var done = 0, ok = 0, err = 0;
+    MCQS.forEach(function (m) {
+      var chosen = state.mcq[m.id];
+      if (chosen) {
+        done++;
+        if (chosen === m.ans) ok++; else err++;
+      }
+    });
+    var accText = done ? Math.round((ok / done) * 100) + "%" : "--";
+    var mcqText = done + "/" + MCQS.length;
+
+    var saCount = Object.keys(state.saDone).filter(function (k) { return state.saDone[k]; }).length;
+    var patCount = Object.keys(state.patDone).filter(function (k) { return state.patDone[k]; }).length;
+
+    document.getElementById("kpiMcq").textContent = mcqText;
+    document.getElementById("kpiAcc").textContent = accText;
+    document.getElementById("kpiErr").textContent = err;
+    document.getElementById("kpiSa").textContent = saCount + "/" + SHORT_ANSWERS.length;
+    document.getElementById("kpiPat").textContent = patCount + "/" + PATTERNS_13.length;
+
+    document.getElementById("mKpiMcq").textContent = mcqText;
+    document.getElementById("mKpiAcc").textContent = accText;
+    document.getElementById("mKpiErr").textContent = err;
+    document.getElementById("mKpiSa").textContent = saCount + "/" + SHORT_ANSWERS.length;
+    document.getElementById("mKpiPat").textContent = patCount + "/" + PATTERNS_13.length;
+  }
+
+  // ==========================================================
+  // TAB 1: MCQ
+  // ==========================================================
+  var mcqFilterCh = "all";
+  var mcqMode = "normal"; // normal | wrong | unanswered | mock10 | retryWrong
+  var mcqView = "focus";  // focus | list
+  var focusIdx = 0;
+  var mock10Ids = [];
+  var retryWrongIds = [];
+  var autoNextTimer = null;
+
+  var autoNextToggle = document.getElementById("autoNextToggle");
+  autoNextToggle.checked = !!state.autoNext;
+
+  function getFilteredMcqs() {
+    if (mcqMode === "mock10") {
+      return mock10Ids.map(function (id) {
+        return MCQS.find(function (m) { return m.id === id; });
+      }).filter(Boolean);
+    }
+    if (mcqMode === "retryWrong") {
+      return retryWrongIds.map(function (id) {
+        return MCQS.find(function (m) { return m.id === id; });
+      }).filter(Boolean);
+    }
+    var list = MCQS.slice();
+    if (mcqFilterCh !== "all") {
+      list = list.filter(function (m) { return String(m.ch) === mcqFilterCh; });
+    }
+    if (mcqMode === "wrong") {
+      list = list.filter(function (m) { return state.mcq[m.id] && state.mcq[m.id] !== m.ans; });
+    } else if (mcqMode === "unanswered") {
+      list = list.filter(function (m) { return !state.mcq[m.id]; });
+    }
+    return list;
+  }
+
+  function syncMcqToolbarUI() {
+    var isSpecial = (mcqMode === "mock10" || mcqMode === "retryWrong");
+    document.querySelectorAll("#mcqChapterFilters button").forEach(function (b) {
+      b.classList.toggle("active", !isSpecial && b.getAttribute("data-ch") === mcqFilterCh);
+    });
+    document.getElementById("mcqWrongOnlyBtn").classList.toggle("active", mcqMode === "wrong");
+    document.getElementById("mcqUnansweredBtn").classList.toggle("active", mcqMode === "unanswered");
+    document.getElementById("mcqRetryWrongBtn").style.display = (mcqMode === "wrong") ? "inline-flex" : "none";
+  }
+
+  function updateMockBanner() {
+    var banner = document.getElementById("mockResultBanner");
+    if (mcqMode !== "mock10" || !mock10Ids.length) {
+      banner.classList.remove("show");
+      return;
+    }
+    var list = getFilteredMcqs();
+    var answered = 0, right = 0;
+    list.forEach(function (m) {
+      if (state.mcq[m.id]) {
+        answered++;
+        if (state.mcq[m.id] === m.ans) right++;
+      }
+    });
+    if (answered === list.length) {
+      var score = Math.round((right / list.length) * 100);
+      document.getElementById("mockScoreVal").textContent = score + " 分";
+      var msg = score >= 90 ? "稳稳拿捏！" : (score >= 70 ? "很不错，清掉错题就能满分！" : "把错题再刷一遍就稳了！");
+      document.getElementById("mockScoreDesc").textContent = "模拟 10 题答对 " + right + " / " + list.length + " 题 · " + msg;
+      document.getElementById("mockReviewWrongBtn").style.display = (right < list.length) ? "inline-flex" : "none";
+      banner.classList.add("show");
+    } else {
+      banner.classList.remove("show");
+    }
+  }
+
+  function buildMcqCardHtml(m, idx, total, isFocus) {
+    var chosen = state.mcq[m.id] || "";
+    var cardCls = "mcq-card";
+    if (chosen) cardCls += (chosen === m.ans ? " answered-ok" : " answered-err");
+
+    var optsHtml = m.opts.map(function (optText) {
+      var letter = optText.charAt(0);
+      var cls = "opt-btn";
+      if (chosen) {
+        if (letter === m.ans) cls += " is-correct";
+        else if (letter === chosen && chosen !== m.ans) cls += " is-wrong";
+      }
+      return (
+        '<button type="button" class="' + cls + '" data-qid="' + m.id + '" data-letter="' + letter + '">' +
+          '<span class="opt-letter">' + letter + '</span>' +
+          '<span>' + escHtml(optText.slice(2).trim()) + '</span>' +
+        '</button>'
+      );
+    }).join("");
+
+    var navHtml = "";
+    if (isFocus) {
+      navHtml =
+        '<div class="focus-nav">' +
+          '<button type="button" class="btn" id="prevMcqBtn"' + (idx <= 0 ? ' disabled style="opacity:.4;cursor:not-allowed;"' : '') + '>← 上一题</button>' +
+          '<span class="kbd-hint">键盘 <span class="kbd">A-E</span> / <span class="kbd">1-5</span> 作答 · <span class="kbd">←</span> <span class="kbd">→</span> 切题</span>' +
+          '<button type="button" class="btn btn-primary" id="nextMcqBtn"' + (idx >= total - 1 ? ' disabled style="opacity:.4;cursor:not-allowed;"' : '') + '>下一题 →</button>' +
+        '</div>';
+    }
+
+    return (
+      '<article class="' + cardCls + '" data-card="' + m.id + '">' +
+        '<div class="mcq-head">' +
+          '<div class="mcq-q">' +
+            '<span class="mcq-idx">[' + (idx + 1) + '/' + total + ']</span>' +
+            escHtml(m.q) +
+          '</div>' +
+          '<span class="tag tag-ch">第' + m.ch + '章</span>' +
+        '</div>' +
+        '<div class="options-grid">' + optsHtml + '</div>' +
+        '<div class="mcq-explain' + (chosen ? " show" : "") + '">' +
+          '<strong>标准答案：' + m.ans + '</strong> · ' + escHtml(m.exp) +
+        '</div>' +
+        navHtml +
+      '</article>'
+    );
+  }
+
+  function renderMcqs() {
+    var list = getFilteredMcqs();
+    var ws = document.getElementById("mcqWorkspace");
+    ws.classList.toggle("list-layout", mcqView === "list");
+
+    var wrap = document.getElementById("mcqList");
+    var sheetGrid = document.getElementById("sheetGrid");
+
+    if (!list.length) {
+      wrap.innerHTML = '<div class="empty-state">当前筛选条件下没有题目啦 🎉（换个章节或去背简答吧）</div>';
+      sheetGrid.innerHTML = "";
+      document.getElementById("sheetStat").textContent = "0 / 0";
+      document.getElementById("sheetStatMobile").textContent = "0 / 0";
+      document.getElementById("sheetBarFill").style.width = "0%";
+      updateMockBanner();
+      return;
+    }
+
+    if (focusIdx >= list.length) focusIdx = list.length - 1;
+    if (focusIdx < 0) focusIdx = 0;
+
+    if (mcqView === "focus") {
+      wrap.innerHTML = buildMcqCardHtml(list[focusIdx], focusIdx, list.length, true);
+      var doneInList = 0;
+      sheetGrid.innerHTML = list.map(function (m, i) {
+        var c = state.mcq[m.id];
+        var cls = "q-dot";
+        if (c) {
+          doneInList++;
+          cls += (c === m.ans ? " ok" : " err");
+        }
+        if (i === focusIdx) cls += " cur";
+        return '<button type="button" class="' + cls + '" data-jump="' + i + '">' + (i + 1) + '</button>';
+      }).join("");
+      var stText = doneInList + " / " + list.length;
+      document.getElementById("sheetStat").textContent = stText;
+      document.getElementById("sheetStatMobile").textContent = stText;
+      document.getElementById("sheetBarFill").style.width = Math.round((doneInList / list.length) * 100) + "%";
+    } else {
+      wrap.innerHTML = list.map(function (m, i) {
+        return buildMcqCardHtml(m, i, list.length, false);
+      }).join("");
+    }
+    updateMockBanner();
+  }
+
+  function answerMcq(qid, letter) {
+    clearTimeout(autoNextTimer);
+    var m = MCQS.find(function (item) { return item.id === qid; });
+    if (!m) return;
+    state.mcq[qid] = letter;
+    saveState();
+    updateKpis();
+    renderMcqs();
+
+    if (state.autoNext && mcqView === "focus" && letter === m.ans) {
+      var list = getFilteredMcqs();
+      if (focusIdx < list.length - 1) {
+        autoNextTimer = setTimeout(function () {
+          focusIdx++;
+          renderMcqs();
+        }, 620);
+      }
+    }
+  }
+
+  function startMock10() {
+    var pool = MCQS.map(function (m) { return m.id; });
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    mock10Ids = pool.slice(0, 10);
+    mock10Ids.forEach(function (id) { delete state.mcq[id]; });
+    saveState();
+    mcqMode = "mock10";
+    focusIdx = 0;
+    syncMcqToolbarUI();
+    updateKpis();
+    renderMcqs();
+    showToast("已随机抽取 10 道原题模拟考场！");
+  }
+
+  // ==========================================================
+  // TAB 2: 简答
+  // ==========================================================
+  var saFilter = "hot";
+  var saQuery = "";
+  var saAllOpen = false;
+
+  function renderShortAnswers() {
+    var list = SHORT_ANSWERS.filter(function (s) {
+      if (saFilter === "hot" && !s.hot) return false;
+      if (saFilter === "todo" && state.saDone[s.id]) return false;
+      if (/^[1-8]$/.test(saFilter) && String(s.ch) !== saFilter) return false;
+      if (saQuery) {
+        var hay = (s.q + s.key + s.ans).toLowerCase();
+        if (hay.indexOf(saQuery.toLowerCase()) === -1) return false;
+      }
+      return true;
+    });
+
+    var wrap = document.getElementById("saList");
+    if (!list.length) {
+      wrap.innerHTML = '<div class="empty-state">当前筛选下没有简答题 🎉</div>';
+      return;
+    }
+
+    wrap.innerHTML = list.map(function (s) {
+      var done = !!state.saDone[s.id];
+      return (
+        '<article class="sa-card' + (done ? " mastered" : "") + (saAllOpen ? " open" : "") + '" data-said="' + s.id + '">' +
+          '<div class="sa-top">' +
+            '<div class="sa-title">' +
+              '<span class="tag tag-ch" style="margin-right:6px;">第' + s.ch + '章</span>' +
+              (s.hot ? '<span class="tag tag-hot" style="margin-right:6px;">高优必背</span>' : '') +
+              escHtml(s.q) +
+            '</div>' +
+            '<button type="button" class="btn ' + (done ? "btn-ok" : "") + ' sa-done-btn" data-said="' + s.id + '">' + (done ? "已背熟 ✓" : "标为已背") + '</button>' +
+          '</div>' +
+          '<div class="sa-body">' +
+            '<div class="key-box"><strong>⚡ 采分速背关键词：</strong>' + escHtml(s.key) + '</div>' +
+            '<div class="orig-ans"><strong>📖 题库原版标准答案：</strong>\n' + escHtml(s.ans) + '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join("");
+  }
+
+  // ==========================================================
+  // TAB 3: 13 圈模式
+  // ==========================================================
+  var p3Cat = "all";
+
+  function renderPatterns13() {
+    var list = PATTERNS_13.filter(function (p) {
+      return p3Cat === "all" || p.cat === p3Cat;
+    });
+    document.getElementById("patternGrid").innerHTML = list.map(function (p) {
+      var done = !!state.patDone[p.id];
+      return (
+        '<article class="pat-card' + (done ? " mastered" : "") + '" data-patid="' + p.id + '">' +
+          '<div class="pat-head">' +
+            '<div class="pat-name">' +
+              '<span class="tag ' + p.catTag + '">' + p.cat + ' · ' + p.sec + '</span>' +
+              '<span class="pat-name-text">' + escHtml(p.name) + '</span>' +
+            '</div>' +
+            '<div class="btn-group">' +
+              '<button type="button" class="btn btn-amber blind-reveal-btn">揭晓</button>' +
+              '<button type="button" class="btn ' + (done ? "btn-ok" : "") + ' pat-done-btn" data-patid="' + p.id + '">' + (done ? "已拿下 ✓" : "标为拿下") + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<pre class="uml-box">' + escHtml(p.uml) + '</pre>' +
+          '<div class="pat-secret">' +
+            '<div class="signal-box" style="margin-bottom:8px;"><strong>🔍 1 秒认图暗号：</strong>' + p.signal + '</div>' +
+            '<div class="pat-detail">' +
+              '<div class="pat-detail-row"><strong>① 定义（教材标准口径）</strong>' + escHtml(p.def) + '</div>' +
+              '<div class="pat-detail-row"><strong>② 特点 &amp; 优缺点</strong>' + escHtml(p.features) + '</div>' +
+              '<div class="pat-detail-row"><strong>③ 应用场景</strong>' + escHtml(p.scenes) + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join("");
+  }
+
+  // ==========================================================
+  // TAB 4: 第四大题
+  // ==========================================================
+  var codeMaskMode = false;
+
+  function renderP4Analyze() {
+    document.getElementById("p4AnalyzeWrap").innerHTML = ANALYZE_QS.map(function (item, idx) {
+      return (
+        '<article class="code-card">' +
+          '<div class="code-head">' +
+            '<div style="min-width:0;"><span class="tag tag-hot" style="margin-right:6px;">' + escHtml(item.pat) + '</span><strong>' + (idx + 1) + '. ' + escHtml(item.title) + '</strong></div>' +
+            '<button type="button" class="btn btn-primary toggle-ans-btn">查看模式与结果</button>' +
+          '</div>' +
+          '<pre class="code-pre">' + escHtml(item.code) + '</pre>' +
+          '<div class="ans-drawer">' +
+            '<div><strong>（1）设计模式：</strong>' + escHtml(item.mode) + '</div>' +
+            '<div style="margin-top:6px;"><strong>（2）运行结果 / 结构说明：</strong></div>' +
+            '<pre>' + escHtml(item.output) + '</pre>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join("");
+  }
+
+  function renderP4Templates() {
+    document.getElementById("p4TemplatesWrap").innerHTML = CODE_TEMPLATES.map(function (t, idx) {
+      var codeHtml = t.lines.map(function (line) {
+        var safe = escHtml(line);
+        if (codeMaskMode) {
+          safe = safe.replace(/\{\{(.*?)\}\}/g, '<span class="code-blank" title="点击显示答案">$1</span>');
+        } else {
+          safe = safe.replace(/\{\{(.*?)\}\}/g, '<span class="code-key">$1</span>');
+        }
+        return safe;
+      }).join("\n");
+
+      return (
+        '<article class="code-card">' +
+          '<div class="code-head">' +
+            '<div><span class="tag tag-ch" style="margin-right:6px;">小节 ' + t.sec + '</span><strong>' + (idx + 1) + '. ' + escHtml(t.name) + '</strong></div>' +
+            '<span style="font-size:12px;color:var(--ink-3);">' + escHtml(t.note) + '</span>' +
+          '</div>' +
+          '<pre class="code-pre">' + codeHtml + '</pre>' +
+        '</article>'
+      );
+    }).join("");
+  }
+
+  // ==========================================================
+  // Modal: 速查宝典双 Tab 渲染
+  // ==========================================================
+  var modalTab = "c10";
+  function renderModalBody() {
+    var body = document.getElementById("cheatModalBody");
+    if (modalTab === "c10") {
+      body.innerHTML = CHEAT_10.map(function (c) {
+        return (
+          '<div class="ref-row">' +
+            '<div class="ref-name">' + escHtml(c.name) + '</div>' +
+            '<div class="ref-desc"><span>' + escHtml(c.desc) + '</span> · <strong>暗号：</strong>' + escHtml(c.cue) + '</div>' +
+          '</div>'
+        );
+      }).join("");
+    } else {
+      var html = [];
+      html.push('<div class="ref-sec-title">一、UML 6 种箭头 ↔ Java 翻译（耦合度从强到弱）</div>');
+      BASE_REF.uml.forEach(function (r) {
+        html.push('<div class="ref-row"><div class="ref-mono">' + escHtml(r.k) + '</div><div class="ref-desc">' + r.v + '</div></div>');
+      });
+      html.push('<div class="ref-sec-title">二、7 大面向对象设计原则（选择 + 简答必考）</div>');
+      BASE_REF.principles.forEach(function (r) {
+        html.push('<div class="ref-row"><div class="ref-name">' + escHtml(r.k) + '</div><div class="ref-desc">' + escHtml(r.v) + '</div></div>');
+      });
+      html.push('<div class="ref-sec-title">三、必背考场口诀</div>');
+      BASE_REF.tricks.forEach(function (r) {
+        html.push('<div class="ref-row"><div class="ref-name">' + escHtml(r.k) + '</div><div class="ref-desc">' + r.v + '</div></div>');
+      });
+      body.innerHTML = html.join("");
+    }
+  }
+
+  // ==========================================================
+  // 事件绑定
+  // ==========================================================
+  var activeTab = "tab-mcq";
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeTab = btn.getAttribute("data-tab");
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+      document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.toggle("active", p.id === activeTab); });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  document.getElementById("themeToggleBtn").addEventListener("click", function () {
+    var cur = document.documentElement.getAttribute("data-theme");
+    applyTheme(cur === "dark" ? "light" : "dark");
+  });
+
+  autoNextToggle.addEventListener("change", function () {
+    state.autoNext = this.checked;
+    saveState();
+    showToast(this.checked ? "已开启：答对自动切下一题" : "已关闭自动切题");
+  });
+
+  var viewFocusBtn = document.getElementById("viewFocusBtn");
+  var viewListBtn = document.getElementById("viewListBtn");
+  viewFocusBtn.addEventListener("click", function () {
+    mcqView = "focus";
+    viewFocusBtn.classList.add("active");
+    viewListBtn.classList.remove("active");
+    renderMcqs();
+  });
+  viewListBtn.addEventListener("click", function () {
+    mcqView = "list";
+    viewListBtn.classList.add("active");
+    viewFocusBtn.classList.remove("active");
+    renderMcqs();
+  });
+
+  document.getElementById("sheetMobileToggle").addEventListener("click", function () {
+    document.getElementById("answerSheet").classList.toggle("mobile-open");
+  });
+
+  document.getElementById("mcqChapterFilters").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-ch]");
+    if (!btn) return;
+    mcqFilterCh = btn.getAttribute("data-ch");
+    mcqMode = "normal";
+    focusIdx = 0;
+    syncMcqToolbarUI();
+    renderMcqs();
+  });
+
+  document.getElementById("mcqWrongOnlyBtn").addEventListener("click", function () {
+    mcqMode = (mcqMode === "wrong") ? "normal" : "wrong";
+    focusIdx = 0;
+    syncMcqToolbarUI();
+    renderMcqs();
+  });
+
+  document.getElementById("mcqRetryWrongBtn").addEventListener("click", function () {
+    var wrongs = MCQS.filter(function (m) {
+      return state.mcq[m.id] && state.mcq[m.id] !== m.ans;
+    }).map(function (m) { return m.id; });
+    if (!wrongs.length) { showToast("目前没有错题哦！"); return; }
+    retryWrongIds = wrongs;
+    wrongs.forEach(function (id) { delete state.mcq[id]; });
+    saveState();
+    mcqMode = "retryWrong";
+    focusIdx = 0;
+    syncMcqToolbarUI();
+    updateKpis();
+    renderMcqs();
+    showToast("已将 " + wrongs.length + " 道错题重置，开始重刷！");
+  });
+
+  document.getElementById("mcqUnansweredBtn").addEventListener("click", function () {
+    mcqMode = (mcqMode === "unanswered") ? "normal" : "unanswered";
+    focusIdx = 0;
+    syncMcqToolbarUI();
+    renderMcqs();
+  });
+
+  document.getElementById("mcqMock10Btn").addEventListener("click", startMock10);
+  document.getElementById("mockAgainBtn").addEventListener("click", startMock10);
+  document.getElementById("mockReviewWrongBtn").addEventListener("click", function () {
+    var wrongs = mock10Ids.filter(function (id) {
+      var m = MCQS.find(function (x) { return x.id === id; });
+      return m && state.mcq[id] && state.mcq[id] !== m.ans;
+    });
+    if (!wrongs.length) return;
+    retryWrongIds = wrongs;
+    mcqMode = "retryWrong";
+    focusIdx = 0;
+    syncMcqToolbarUI();
+    renderMcqs();
+  });
+
+  document.getElementById("mcqResetBtn").addEventListener("click", function () {
+    if (!confirm("确定清空全部 67 道单选作答记录吗？")) return;
+    state.mcq = {};
+    saveState();
+    mcqMode = "normal";
+    focusIdx = 0;
+    syncMcqToolbarUI();
+    updateKpis();
+    renderMcqs();
+    showToast("单选记录已清空");
+  });
+
+  document.getElementById("mcqList").addEventListener("click", function (e) {
+    if (e.target.id === "prevMcqBtn") {
+      clearTimeout(autoNextTimer);
+      if (focusIdx > 0) { focusIdx--; renderMcqs(); }
+      return;
+    }
+    if (e.target.id === "nextMcqBtn") {
+      clearTimeout(autoNextTimer);
+      var list = getFilteredMcqs();
+      if (focusIdx < list.length - 1) { focusIdx++; renderMcqs(); }
+      return;
+    }
+    var btn = e.target.closest(".opt-btn");
+    if (!btn) return;
+    answerMcq(btn.getAttribute("data-qid"), btn.getAttribute("data-letter"));
+  });
+
+  document.getElementById("sheetGrid").addEventListener("click", function (e) {
+    var dot = e.target.closest(".q-dot");
+    if (!dot) return;
+    clearTimeout(autoNextTimer);
+    focusIdx = parseInt(dot.getAttribute("data-jump"), 10) || 0;
+    renderMcqs();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var modal = document.getElementById("cheatModal");
+    if (modal.classList.contains("open")) {
+      if (e.key === "Escape") modal.classList.remove("open");
+      return;
+    }
+    if (activeTab !== "tab-mcq" || mcqView !== "focus") return;
+    if (document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA")) return;
+
+    var list = getFilteredMcqs();
+    if (!list.length) return;
+    var cur = list[focusIdx];
+
+    if (e.key === "ArrowLeft") {
+      clearTimeout(autoNextTimer);
+      if (focusIdx > 0) { focusIdx--; renderMcqs(); }
+    } else if (e.key === "ArrowRight") {
+      clearTimeout(autoNextTimer);
+      if (focusIdx < list.length - 1) { focusIdx++; renderMcqs(); }
+    } else {
+      var up = e.key.toUpperCase();
+      var mapNum = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
+      var letter = mapNum[up] || up;
+      if (["A", "B", "C", "D", "E"].indexOf(letter) !== -1) {
+        if (cur.opts.some(function (o) { return o.charAt(0) === letter; })) {
+          answerMcq(cur.id, letter);
+        }
+      }
+    }
+  });
+
+  // 简答交互
+  document.getElementById("saFilters").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-saf]");
+    if (!btn) return;
+    saFilter = btn.getAttribute("data-saf");
+    document.querySelectorAll("#saFilters button").forEach(function (b) { b.classList.toggle("active", b === btn); });
+    renderShortAnswers();
+  });
+  document.getElementById("saSearch").addEventListener("input", function () {
+    saQuery = this.value.trim();
+    renderShortAnswers();
+  });
+  document.getElementById("saExpandAllBtn").addEventListener("click", function () {
+    saAllOpen = !saAllOpen;
+    this.textContent = saAllOpen ? "全部收起" : "全部展开";
+    renderShortAnswers();
+  });
+  document.getElementById("saList").addEventListener("click", function (e) {
+    var doneBtn = e.target.closest(".sa-done-btn");
+    if (doneBtn) {
+      e.stopPropagation();
+      var id = doneBtn.getAttribute("data-said");
+      state.saDone[id] = !state.saDone[id];
+      saveState();
+      updateKpis();
+      renderShortAnswers();
+      return;
+    }
+    var top = e.target.closest(".sa-top");
+    if (top) top.closest(".sa-card").classList.toggle("open");
+  });
+
+  // 第三大题交互
+  document.getElementById("p3CatFilters").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-pcat]");
+    if (!btn) return;
+    p3Cat = btn.getAttribute("data-pcat");
+    document.querySelectorAll("#p3CatFilters button").forEach(function (b) { b.classList.toggle("active", b === btn); });
+    renderPatterns13();
+  });
+  document.getElementById("blindModeBtn").addEventListener("click", function () {
+    var on = document.body.classList.toggle("blind-mode");
+    this.textContent = on ? "退出盲测认图" : "开启盲测认图";
+    if (!on) document.querySelectorAll(".pat-card.revealed").forEach(function (c) { c.classList.remove("revealed"); });
+    showToast(on ? "盲测已开启：只看 UML 图猜模式！" : "已恢复全部显示");
+  });
+  document.getElementById("patternGrid").addEventListener("click", function (e) {
+    var revBtn = e.target.closest(".blind-reveal-btn");
+    if (revBtn) {
+      var card = revBtn.closest(".pat-card");
+      var shown = card.classList.toggle("revealed");
+      revBtn.textContent = shown ? "遮住" : "揭晓";
+      return;
+    }
+    var doneBtn = e.target.closest(".pat-done-btn");
+    if (doneBtn) {
+      var pid = doneBtn.getAttribute("data-patid");
+      state.patDone[pid] = !state.patDone[pid];
+      saveState();
+      updateKpis();
+      renderPatterns13();
+    }
+  });
+
+  // 第四大题交互
+  var p4AnalyzeWrap = document.getElementById("p4AnalyzeWrap");
+  var p4TemplatesWrap = document.getElementById("p4TemplatesWrap");
+  var p4SubAnalyzeBtn = document.getElementById("p4SubAnalyzeBtn");
+  var p4SubTemplatesBtn = document.getElementById("p4SubTemplatesBtn");
+  var p4MaskToggleBtn = document.getElementById("p4MaskToggleBtn");
+  var p4RevealAllBlanksBtn = document.getElementById("p4RevealAllBlanksBtn");
+
+  p4SubAnalyzeBtn.addEventListener("click", function () {
+    p4SubAnalyzeBtn.classList.add("active");
+    p4SubTemplatesBtn.classList.remove("active");
+    p4AnalyzeWrap.style.display = "block";
+    p4TemplatesWrap.style.display = "none";
+    p4MaskToggleBtn.style.display = "none";
+    p4RevealAllBlanksBtn.style.display = "none";
+  });
+  p4SubTemplatesBtn.addEventListener("click", function () {
+    p4SubTemplatesBtn.classList.add("active");
+    p4SubAnalyzeBtn.classList.remove("active");
+    p4AnalyzeWrap.style.display = "none";
+    p4TemplatesWrap.style.display = "block";
+    p4MaskToggleBtn.style.display = "inline-flex";
+    p4RevealAllBlanksBtn.style.display = codeMaskMode ? "inline-flex" : "none";
+  });
+  p4MaskToggleBtn.addEventListener("click", function () {
+    codeMaskMode = !codeMaskMode;
+    this.textContent = codeMaskMode ? "退出挖空自测" : "开启挖空自测";
+    p4RevealAllBlanksBtn.style.display = codeMaskMode ? "inline-flex" : "none";
+    renderP4Templates();
+    showToast(codeMaskMode ? "点击灰色代码空即可逐个核对！" : "已恢复高亮代码");
+  });
+  p4RevealAllBlanksBtn.addEventListener("click", function () {
+    document.querySelectorAll("#p4TemplatesWrap .code-blank").forEach(function (el) {
+      el.classList.add("shown");
+    });
+  });
+  p4AnalyzeWrap.addEventListener("click", function (e) {
+    var btn = e.target.closest(".toggle-ans-btn");
+    if (!btn) return;
+    var drawer = btn.closest(".code-card").querySelector(".ans-drawer");
+    var open = drawer.classList.toggle("open");
+    btn.textContent = open ? "隐藏答案" : "查看模式与结果";
+  });
+  p4TemplatesWrap.addEventListener("click", function (e) {
+    var blank = e.target.closest(".code-blank");
+    if (blank) blank.classList.toggle("shown");
+  });
+
+  // 速查宝典弹窗
+  var cheatModal = document.getElementById("cheatModal");
+  var mTab10Btn = document.getElementById("mTab10Btn");
+  var mTabBaseBtn = document.getElementById("mTabBaseBtn");
+  document.getElementById("openCheatBtn").addEventListener("click", function () {
+    renderModalBody();
+    cheatModal.classList.add("open");
+  });
+  document.getElementById("closeCheatBtn").addEventListener("click", function () {
+    cheatModal.classList.remove("open");
+  });
+  cheatModal.addEventListener("click", function (e) {
+    if (e.target === cheatModal) cheatModal.classList.remove("open");
+  });
+  mTab10Btn.addEventListener("click", function () {
+    modalTab = "c10";
+    mTab10Btn.classList.add("active");
+    mTabBaseBtn.classList.remove("active");
+    renderModalBody();
+  });
+  mTabBaseBtn.addEventListener("click", function () {
+    modalTab = "base";
+    mTabBaseBtn.classList.add("active");
+    mTab10Btn.classList.remove("active");
+    renderModalBody();
+  });
+
+  // 初始化
+  renderModalBody();
+  renderMcqs();
+  renderShortAnswers();
+  renderPatterns13();
+  renderP4Analyze();
+  renderP4Templates();
+  syncMcqToolbarUI();
+  updateKpis();
+})();
+</script>
+</body>
+</html>
